@@ -4,7 +4,7 @@
 > deployed; this file is kept for the *rationale* — why each decision was taken
 > and what was rejected — not as a list of work to do. What comes next is
 > [`docs/ROADMAP.md`](../ROADMAP.md) (phases 7–10) and
-> [`docs/RENDER-HANDOFF.md`](../RENDER-HANDOFF.md). Two things in here are now
+> `docs/RENDER-HANDOFF.md` (local only, not in Git). Two things in here are now
 > out of date: "AI try-on rendering" is no longer out of scope (see the
 > handoff), and the hand-built mannequin it implies was retired to `.scrap/`.
 > Read this when you need to know *why*; don't read it to find the next task.

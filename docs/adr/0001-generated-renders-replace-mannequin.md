@@ -1,6 +1,6 @@
 # 0001: Generated renders replace the mannequin
 
-Date: 2026-09-03. Recorded here 2026-12-31 from the standing done-bar.
+Date: 2026-09-03. Recorded here 2026-12-31 from `docs/DONE-BAR.md`.
 
 ## Decision
 

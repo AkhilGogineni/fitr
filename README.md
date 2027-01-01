@@ -42,7 +42,8 @@ About fifteen minutes, all on free tiers, none of it needing a credit card:
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | The map of the codebase, and why it's shaped this way. Start here. |
 | [`docs/SETUP.md`](docs/SETUP.md) | Accounts, keys, the iOS Shortcut and the browser extension. |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | What's next — visual search, learned styling, opening it up. |
-| [`docs/RENDER-HANDOFF.md`](docs/RENDER-HANDOFF.md) | Generated outfit renders: current state and the work left. |
+| [`docs/adr/`](docs/adr/) | Decisions, including why generated renders replaced the mannequin. |
+| [`docs/DONE-BAR.md`](docs/DONE-BAR.md) | What must be true before work here counts as done. |
 | [`docs/archive/PLAN.md`](docs/archive/PLAN.md) | The original four-week plan. History — every phase in it shipped. |
 | [`DESIGN.md`](DESIGN.md) · [`PRODUCT.md`](PRODUCT.md) | The visual system and the product definition. |
 | [`CLAUDE.md`](CLAUDE.md) | How coding agents are expected to work in this repo. |

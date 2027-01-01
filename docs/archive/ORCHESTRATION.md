@@ -1,5 +1,8 @@
 # Multi-agent loop for the render work
 
+> **Archived 2026-12-31. Do not follow this.** The global workflow replaced it, and the
+> skills it names are gone. The acceptance rules now live in [`docs/DONE-BAR.md`](../DONE-BAR.md).
+
 Paste the block below as the opening message to the orchestrator. It assumes
 `docs/RENDER-HANDOFF.md` exists and is current; that file is *what* to build,
 this one is *how* the agents work. Don't duplicate the handoff in here.

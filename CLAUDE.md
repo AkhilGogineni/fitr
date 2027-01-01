@@ -52,30 +52,16 @@ The five default labels. See `docs/agents/triage-labels.md`.
 Single-context: one root `GLOSSARY.md`, created when first needed, plus `docs/adr/`.
 See `docs/agents/domain.md`.
 
-# Before writing code
+## Before writing code
 
-Non-trivial work in this repo — a phase of `docs/archive/PLAN.md`, a new feature, a bug, a
-migration, a tech choice — opens with the **dry-run interview**, not with edits:
+Follow the global workflow in `~/.claude/rules/workflow.md`: pstack for code work, and the
+`idea` skill for a feature, product or unsolved problem. Nothing in this repo overrides it.
 
-1. `/graphify` against `graphify-out/` to ground in what already exists — for work
-   that crosses subsystems. A change scoped to one directory does not need a 6MB
-   graph read; `grep` and the file headers are cheaper and were, in practice, better.
-2. `.claude/skills/dry-run-interview/SKILL.md` — the interview and the plan skeleton it
-   produces. Invocable as `/dry-run-interview`; `/grill-me` runs the same thing.
-3. `.claude/skills/dry-run-interview/DONE-BAR.md` — standing rules that bind every plan
-   and every phase: look up versions and API shapes instead of recalling them; preserve
-   garment colors and printed detail; never swap a failed image for a flat color or a
-   plausible stand-in; never present a generated render as a photograph. Look at the
-   output with the cheapest tool that shows it — `npm run render` and `/lab-render`
-   need no login — before reaching for Playwright on the authenticated flow. A passing
-   build is not a done phase.
+`docs/DONE-BAR.md` adds what must be true of FITR's results, such as preserved garment
+colors and no generated render passed off as a photo. Read it before planning or reviewing.
 
-Once there is a plan, execute it through `.claude/skills/build-loop/SKILL.md` —
-manager briefs, workers build, testers verify independently. Nobody grades their
-own homework; a green build is not evidence a feature works.
-
-This takes precedence over the generic planning/brainstorming flow for build work here.
-Skip it only for genuinely tiny edits, and say that you are skipping it.
+`/lab-render` shows the latest generated render without a login. Its page is local only
+(ignored by Git), so it does not exist in a fresh clone, a worktree or a deployment.
 
 @AGENTS.md
 
