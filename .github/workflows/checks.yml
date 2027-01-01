@@ -1,0 +1,26 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      # PageProps, LayoutProps and RouteContext are generated types, so a fresh
+      # checkout fails tsc until typegen has run.
+      - name: Type check
+        run: npx next typegen && npx tsc --noEmit
+      # Needs no secrets: every page that reads them renders on request.
+      - run: npm run build
