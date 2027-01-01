@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { InboxIcon } from "@/components/icons";
+import { Stagger, StaggerItem } from "@/components/stagger";
 import {
   CAPTURE_COLUMNS,
   CAPTURE_SOURCE_LABELS,
@@ -82,14 +83,13 @@ export default async function InboxPage() {
       <PasteCapture />
 
       {waiting.length > 0 ? (
-        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {waiting.map((capture, index) => {
+        <Stagger className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {waiting.map((capture) => {
             const image = captureImage(capture, publicUrlFor);
             return (
-              <li
+              <StaggerItem
                 key={capture.id}
-                className="animate-rise flex flex-col rounded-card border border-line bg-surface p-3 shadow-card transition-[box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift"
-                style={{ animationDelay: `${Math.min(index * 40, 400)}ms` }}
+                className="flex flex-col rounded-card border border-line bg-surface p-3 shadow-card transition-[box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift"
               >
                 <div className="relative aspect-[4/5] overflow-hidden rounded bg-surface-sunk">
                   {image ? (
@@ -137,10 +137,10 @@ export default async function InboxPage() {
                 <div className="mt-3">
                   <CaptureActions captureId={capture.id} dismissed={false} />
                 </div>
-              </li>
+              </StaggerItem>
             );
           })}
-        </ul>
+        </Stagger>
       ) : (
         <div className="mt-6 rounded-card border border-dashed border-line-strong bg-surface-sunk px-6 py-12 text-center">
           <p className="mx-auto max-w-md text-sm leading-relaxed text-ink-muted">
@@ -166,14 +166,12 @@ export default async function InboxPage() {
         </p>
 
         {wants.length > 0 ? (
-          <ul className="mt-4 divide-y divide-line rounded-card border border-line bg-surface shadow-card">
-            {wants.map((want, index) => {
+          <Stagger as="ul" className="mt-4 divide-y divide-line rounded-card border border-line bg-surface shadow-card">
+            {wants.map((want) => {
               const image = wantImage(want);
               return (
-                <li
+                <StaggerItem
                   key={want.id}
-                  className="animate-rise"
-                  style={{ animationDelay: `${Math.min(index * 50, 300)}ms` }}
                 >
                   <Link
                     href={`/inbox/want/${want.id}`}
@@ -216,10 +214,10 @@ export default async function InboxPage() {
                       →
                     </span>
                   </Link>
-                </li>
+                </StaggerItem>
               );
             })}
-          </ul>
+          </Stagger>
         ) : null}
       </section>
     </div>

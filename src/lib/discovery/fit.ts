@@ -121,7 +121,11 @@ function asWardrobeItem(prospect: ProspectiveItem): WardrobeItem {
     formality: prospect.formality,
     seasons: prospect.seasons,
     image_cutout_key: "",
+    image_cutout_back_key: null,
     image_original_key: null,
+    image_angles: [],
+    // A prospect is a retailer's photo, not a cutout — nothing has measured it.
+    silhouette_ratios: null,
     source_url: null,
     purchase_price_cents: null,
     // Its tags are inferred from a product title, which is exactly the state

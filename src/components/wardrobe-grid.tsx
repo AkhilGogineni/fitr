@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { MannequinView } from "./mannequin-view";
+import { motion, useReducedMotion } from "motion/react";
 import type { Category } from "@/lib/garments";
 import { CATEGORY_LABELS, formatPrice } from "@/lib/garments";
-import { publicUrlFor } from "@/lib/r2";
+import type { SilhouetteRatios } from "@/lib/garment-shell/silhouette";
+import { publicUrlFor } from "@/lib/r2-client";
+import {
+  staggerContainer,
+  listItem,
+  DUR,
+  easeOut,
+} from "@/lib/motion";
 
 type WardrobeItem = {
   id: string;
@@ -14,11 +20,10 @@ type WardrobeItem = {
   colors: string[];
   image_cutout_key: string;
   image_cutout_back_key: string | null;
+  silhouette_ratios: SilhouetteRatios | null;
   purchase_price_cents: number | null;
   needs_review: boolean;
 };
-
-type ViewMode = "grid" | "mannequin";
 
 export function WardrobeGrid({
   items,
@@ -27,44 +32,37 @@ export function WardrobeGrid({
   items: WardrobeItem[];
   className?: string;
 }) {
-  const [viewMode, setViewMode] = useState<ViewMode>("grid");
+  const reduce = useReducedMotion();
 
   return (
     <div className={className}>
-      {/* View toggle */}
-      <div className="mb-4 flex gap-2">
-        <button
-          type="button"
-          onClick={() => setViewMode("grid")}
-          className={`rounded-full px-3 py-1 text-sm transition-colors ${
-            viewMode === "grid"
-              ? "bg-ink text-[var(--paper)]"
-              : "bg-surface-sunk text-ink-muted hover:text-ink"
-          }`}
+      <motion.ul
+          variants={staggerContainer(items.length)}
+          initial={reduce ? "visible" : "hidden"}
+          animate="visible"
+          className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4"
         >
-          Grid
-        </button>
-        <button
-          type="button"
-          onClick={() => setViewMode("mannequin")}
-          className={`rounded-full px-3 py-1 text-sm transition-colors ${
-            viewMode === "mannequin"
-              ? "bg-ink text-[var(--paper)]"
-              : "bg-surface-sunk text-ink-muted hover:text-ink"
-          }`}
-        >
-          Mannequin
-        </button>
-      </div>
-
-      {/* Grid view */}
-      {viewMode === "grid" && (
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {items.map((item, index) => (
-            <li
+          {items.map((item) => (
+            <motion.li
               key={item.id}
-              className="group animate-rise rounded-card border border-line bg-surface p-3 shadow-card transition-[box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift"
-              style={{ animationDelay: `${Math.min(index * 40, 400)}ms` }}
+              variants={listItem}
+              whileHover={
+                reduce
+                  ? undefined
+                  : {
+                      transform: "translateY(-2px)",
+                      transition: { duration: DUR.fast / 1000, ease: easeOut },
+                    }
+              }
+              whileTap={
+                reduce
+                  ? undefined
+                  : {
+                      transform: "scale(0.98)",
+                      transition: { duration: DUR.press / 1000 },
+                    }
+              }
+              className="group rounded-card border border-line bg-surface p-3 shadow-card transition-[box-shadow,border-color] duration-200 hover:border-line-strong hover:shadow-lift"
             >
               <div className="relative aspect-square overflow-hidden rounded bg-surface-sunk">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -97,57 +95,10 @@ export function WardrobeGrid({
                   ? ` · ${formatPrice(item.purchase_price_cents, null)}`
                   : ""}
               </p>
-            </li>
+            </motion.li>
           ))}
-        </ul>
-      )}
+      </motion.ul>
 
-      {/* Mannequin view */}
-      {viewMode === "mannequin" && (
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {items.map((item, index) => (
-            <li
-              key={item.id}
-              className="group animate-rise rounded-card border border-line bg-surface p-3 shadow-card transition-[box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift"
-              style={{ animationDelay: `${Math.min(index * 40, 400)}ms` }}
-            >
-              <div className="relative aspect-square overflow-hidden rounded bg-surface-sunk">
-                <MannequinView
-                  garments={[
-                    {
-                      category: item.category as Category,
-                      frontKey: item.image_cutout_key,
-                      backKey: item.image_cutout_back_key,
-                      zIndex: 0,
-                    },
-                  ]}
-                  interactive={false}
-                  className="size-full"
-                />
-                {item.needs_review ? (
-                  <span className="absolute left-2 top-2 rounded-full bg-copper px-2 py-0.5 font-mono text-[0.625rem] uppercase tracking-wide text-[#f5efdf]">
-                    Needs a look
-                  </span>
-                ) : null}
-              </div>
-
-              <p className="mt-2.5 truncate text-sm">
-                {item.brand ??
-                  item.subcategory ??
-                  CATEGORY_LABELS[item.category as Category]}
-              </p>
-              <p className="label nums mt-0.5 truncate">
-                {item.subcategory && item.brand
-                  ? item.subcategory
-                  : CATEGORY_LABELS[item.category as Category]}
-                {item.purchase_price_cents
-                  ? ` · ${formatPrice(item.purchase_price_cents, null)}`
-                  : ""}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }

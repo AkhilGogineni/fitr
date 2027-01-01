@@ -19,7 +19,7 @@ import { publicEnv, serviceRoleKey } from "@/lib/env";
  *
  * Everywhere else, use `lib/supabase/server.ts`. Reaching for this because a
  * query is inconvenient is how the RLS guarantee stops being a guarantee: the
- * whole reason `ARCHITECTURE.md` can say "queries don't filter by user_id" is
+ * whole reason `docs/ARCHITECTURE.md` can say "queries don't filter by user_id" is
  * that the client used for them cannot see other users' rows in the first
  * place. This one can see everything.
  *

@@ -1,7 +1,7 @@
 # Architecture
 
 The map of the codebase, and why things are the way they are. Kept current as
-phases land. Full phased plan and rationale live in [`docs/PLAN.md`](docs/PLAN.md);
+phases land. Full phased plan and rationale live in [`docs/archive/PLAN.md`](archive/PLAN.md);
 this is the working reference.
 
 ## What this is

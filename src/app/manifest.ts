@@ -8,7 +8,7 @@ import type { MetadataRoute } from "next";
  *
  * So this is not an attempt to make fitr feel like an app. It's the price of
  * the price-drop alert landing on a phone, and it's documented in
- * `docs/CAPTURE.md` alongside the one-time home-screen step it enables.
+ * `docs/SETUP.md` alongside the one-time home-screen step it enables.
  *
  * `start_url` is the daily screen rather than the root, because someone who has
  * installed this to a home screen is opening it in the morning.

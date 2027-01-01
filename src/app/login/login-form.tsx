@@ -2,20 +2,25 @@
 
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { motion, useReducedMotion } from "motion/react";
 
 import { type AuthState, signIn, signUp } from "./actions";
 import { btnPrimary, btnTag, inputClass } from "@/lib/ui";
+import { DUR } from "@/lib/motion";
 
 function SubmitButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
+  const reduce = useReducedMotion();
   return (
-    <button
+    <motion.button
       type="submit"
       disabled={pending}
+      whileTap={reduce ? undefined : { scale: 0.97 }}
+      transition={{ duration: DUR.press / 1000 }}
       className={`${btnPrimary} w-full py-2.5`}
     >
       {pending ? "…" : label}
-    </button>
+    </motion.button>
   );
 }
 

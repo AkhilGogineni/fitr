@@ -1,4 +1,5 @@
 import type { GarmentTags } from "@/lib/garments";
+import type { SilhouetteRatios } from "@/lib/garment-shell/silhouette";
 
 /**
  * The shape of a wardrobe row, and the column list that produces it.
@@ -11,7 +12,7 @@ import type { GarmentTags } from "@/lib/garments";
  * errors far away from the cause. One literal, imported everywhere.
  */
 export const ITEM_COLUMNS =
-  "id, category, subcategory, brand, colors, pattern, material, formality, seasons, image_cutout_key, image_cutout_back_key, image_original_key, image_angles, source_url, purchase_price_cents, needs_review, created_at";
+  "id, category, subcategory, brand, colors, pattern, material, formality, seasons, image_cutout_key, image_cutout_back_key, image_original_key, image_angles, silhouette_ratios, source_url, purchase_price_cents, needs_review, created_at";
 
 export type WardrobeItem = {
   id: string;
@@ -26,7 +27,11 @@ export type WardrobeItem = {
   image_cutout_key: string;
   image_cutout_back_key: string | null;
   image_original_key: string | null;
-  image_angles: Record<string, string>;
+  // Typed as an array to match `default '[]'::jsonb` in 0005. It was declared as
+  // a record here, which nothing had noticed only because nothing reads it yet.
+  image_angles: { angle: string; key: string }[];
+  /** Proportions measured from the cutout. Null for anything intaken before 0006. */
+  silhouette_ratios: SilhouetteRatios | null;
   source_url: string | null;
   purchase_price_cents: number | null;
   needs_review: boolean;
@@ -43,6 +48,8 @@ export type NewItemInput = {
   imageCutoutKey: string;
   imageCutoutBackKey?: string | null;
   imageOriginalKey?: string | null;
+  /** Measured in the browser during the cut. Absent if the measurement failed. */
+  silhouetteRatios?: SilhouetteRatios | null;
   sourceUrl?: string | null;
   purchasePriceCents?: number | null;
   brand?: string | null;

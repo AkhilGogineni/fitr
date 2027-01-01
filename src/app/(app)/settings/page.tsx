@@ -39,7 +39,7 @@ export default async function SettingsPage() {
           A profile is created by a trigger when an account is made. If this is a
           fresh install, check that{" "}
           <code className="font-mono text-xs">0001_initial_schema.sql</code> ran in
-          full — see <Link href="/wardrobe" className="underline underline-offset-4">SETUP.md</Link>.
+          full — see <Link href="/wardrobe" className="underline underline-offset-4">docs/SETUP.md</Link>.
         </p>
       </div>
     );
@@ -84,7 +84,7 @@ export default async function SettingsPage() {
 
       <p className="mt-6 font-mono text-xs leading-relaxed text-ink-faint">
         Setting up the share sheet or the extension? See{" "}
-        <code className="font-mono">docs/CAPTURE.md</code>.
+        <code className="font-mono">docs/SETUP.md</code>.
       </p>
     </div>
   );

@@ -149,7 +149,7 @@ export function PushToggle({ vapidPublicKey }: { vapidPublicKey: string | null }
     "needs-install":
       "On iPhone, notifications only work once fitr is added to the home screen: Share → Add to Home Screen, then open it from there and come back here.",
     unconfigured:
-      "Not set up on the server — VAPID keys are missing. Drops still land on the watch page. See SETUP.md.",
+      "Not set up on the server — VAPID keys are missing. Drops still land on the watch page. See docs/SETUP.md.",
     denied:
       "Notifications are blocked for this site. You'd need to allow them in the browser's own settings.",
     off: "Get a notification when something you're watching drops below what you'd pay.",

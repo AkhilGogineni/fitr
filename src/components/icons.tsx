@@ -256,3 +256,12 @@ export function SignOutIcon(props: IconProps) {
     </Svg>
   );
 }
+
+export function RulerIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M15.5 2.5 21.5 8.5a1.4 1.4 0 0 1 0 2L10.5 21.5a1.4 1.4 0 0 1-2 0L2.5 15.5a1.4 1.4 0 0 1 0-2L13.5 2.5a1.4 1.4 0 0 1 2 0Z" />
+      <path d="M7 12l2 2M10 9l2 2M13 6l2 2" />
+    </Svg>
+  );
+}

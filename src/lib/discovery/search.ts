@@ -135,7 +135,7 @@ async function askForCandidates(brief: SearchBrief): Promise<
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new DiscoveryError(
-      "Discovery needs GEMINI_API_KEY. Set it in .env.local — see SETUP.md.",
+      "Discovery needs GEMINI_API_KEY. Set it in .env.local — see docs/SETUP.md.",
       503,
     );
   }

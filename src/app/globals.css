@@ -167,9 +167,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+  /* Lenis handles smooth scrolling — CSS scroll-behavior is redundant. */
 }
 
 body {
@@ -292,6 +290,13 @@ select {
   background-size: 8px 2px;
   background-repeat: repeat-x;
   background-position: center;
+}
+
+/* GPU hints for elements that animate transform/opacity frequently. */
+.animate-rise,
+.animate-page,
+[data-motion] {
+  will-change: transform, opacity;
 }
 
 /*

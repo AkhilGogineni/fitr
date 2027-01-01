@@ -12,11 +12,12 @@ import {
   type Backend,
   type CutoutProgress,
 } from "@/lib/intake/background-removal";
+import { isTrusted, type SilhouetteRatios } from "@/lib/garment-shell/silhouette";
 import type { ProductMetadata } from "@/lib/intake/product-page";
 import { uploadToR2 } from "@/lib/intake/upload";
 import type { ItemPatch, WardrobeItem } from "@/lib/items";
 import { btnPrimary, btnTag, pillClass } from "@/lib/ui";
-import { archiveItem, confirmItems, createItem, updateItem } from "../actions";
+import { archiveItem, confirmItems, createItem, updateItem, addBackView, setSilhouette } from "../actions";
 import { ItemCard, PendingCard, type Ground, type PendingEntry } from "./item-card";
 
 /**
@@ -165,6 +166,7 @@ export function Intake({ initialItems }: { initialItems: SavedItem[] }) {
       const result = await createItem({
         imageCutoutKey: cutoutUpload.key,
         imageOriginalKey: originalUpload.key,
+        silhouetteRatios: cut.ratios,
         sourceUrl: seed?.sourceUrl ?? null,
         // `items` stores cents but no currency, so a price scraped in EUR would
         // read as dollars. The source URL is kept alongside it, which is enough
@@ -375,6 +377,71 @@ export function Intake({ initialItems }: { initialItems: SavedItem[] }) {
     }
   }, [items]);
 
+  /**
+   * Stores hand-marked proportions for an item the automatic pass couldn't read.
+   *
+   * Optimistic like `save` is, and for the same reason: the marks are already on
+   * screen, so waiting for a round trip to redraw them would only make a correct
+   * answer look slow. A failure rolls the row back and says so.
+   */
+  const setSilhouetteFor = useCallback(
+    async (id: string, ratios: SilhouetteRatios) => {
+      const snapshot = items;
+      setItems((current) =>
+        current.map((item) => (item.id === id ? { ...item, silhouette_ratios: ratios } : item)),
+      );
+      setSaving((current) => [...current, id]);
+
+      const result = await setSilhouette(id, ratios);
+
+      setSaving((current) => current.filter((entry) => entry !== id));
+      if (!result.ok) {
+        setItems(snapshot);
+        setBanner(result.error);
+      }
+    },
+    [items],
+  );
+
+  const addBackViewToItem = useCallback(async (id: string, file: File) => {
+    if (model.status !== "ready") {
+      setBanner("The cutter isn't ready yet. Wait for it to load.");
+      return;
+    }
+
+    setSaving((current) => [...current, id]);
+    
+    try {
+      const cut = await removeBackground(file, () => {});
+      const cutoutUpload = await uploadToR2(cut.cutout, "cutout");
+      const result = await addBackView(id, cutoutUpload.key);
+      
+      if (!result.ok) {
+        setBanner(result.error);
+        return;
+      }
+      
+      setItems((current) =>
+        current.map((item) =>
+          item.id === id ? { ...item, image_cutout_back_key: cutoutUpload.key } : item,
+        ),
+      );
+
+      // The back photo went through the same cutter, so it was measured too.
+      // If the front's measurement never landed — a folded front shot, say —
+      // the back's is worth having, and a garment's back is the same length as
+      // its front. It never overwrites a front measurement that did work.
+      const existing = items.find((item) => item.id === id)?.silhouette_ratios;
+      if (cut.ratios && !isTrusted(existing)) {
+        void setSilhouetteFor(id, cut.ratios);
+      }
+    } catch (error) {
+      setBanner(error instanceof Error ? error.message : "Failed to add back view.");
+    } finally {
+      setSaving((current) => current.filter((entry) => entry !== id));
+    }
+  }, [model.status, items, setSilhouetteFor]);
+
   const needsReview = items.filter((item) => item.needs_review);
 
   const acceptAll = useCallback(async () => {
@@ -570,6 +637,8 @@ export function Intake({ initialItems }: { initialItems: SavedItem[] }) {
                 saving={saving.includes(item.id)}
                 onSave={(patch) => save(item.id, patch)}
                 onArchive={() => archive(item.id)}
+                onAddBackView={(file) => addBackViewToItem(item.id, file)}
+                onSetSilhouette={(ratios) => setSilhouetteFor(item.id, ratios)}
               />
             ))}
           </ul>

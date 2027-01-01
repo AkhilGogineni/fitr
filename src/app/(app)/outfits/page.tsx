@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { LayersIcon } from "@/components/icons";
 import { OutfitPreview } from "@/components/outfit-preview";
+import { Stagger, StaggerItem } from "@/components/stagger";
 import { CATEGORY_LABELS, type Category } from "@/lib/garments";
 import { ITEM_COLUMNS, type WardrobeItem } from "@/lib/items";
 import {
@@ -113,16 +114,14 @@ export default async function OutfitsPage() {
           </p>
         </div>
       ) : (
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {saved.map((outfit, index) => {
+        <Stagger className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {saved.map((outfit) => {
             const slots = slotsByOutfit.get(outfit.id) ?? [];
             const gaps = slots.filter((slot) => slot.gap_spec).length;
 
             return (
-              <li
+              <StaggerItem
                 key={outfit.id}
-                className="animate-rise"
-                style={{ animationDelay: `${Math.min(index * 40, 400)}ms` }}
               >
                 <Link
                   href={`/outfits/${outfit.id}`}
@@ -142,10 +141,10 @@ export default async function OutfitsPage() {
                     ) : ""}
                   </p>
                 </Link>
-              </li>
+              </StaggerItem>
             );
           })}
-        </ul>
+        </Stagger>
       )}
     </div>
   );

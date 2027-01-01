@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { TrendDownIcon } from "@/components/icons";
+import { Stagger, StaggerItem } from "@/components/stagger";
 import { MATCH_COLUMNS, type ProductMatchRow } from "@/lib/captures";
 import { formatPrice } from "@/lib/garments";
 import { btnTag } from "@/lib/ui";
@@ -90,8 +91,8 @@ export default async function WatchPage() {
           </Link>
         </div>
       ) : (
-        <ul className="space-y-3">
-          {matches.map((match, index) => {
+        <Stagger as="ul" className="space-y-3">
+          {matches.map((match) => {
             const points = history.get(match.id) ?? [];
             const first = points[0]?.price ?? match.price_cents;
             const current = match.price_cents;
@@ -104,12 +105,11 @@ export default async function WatchPage() {
             const dropped = change !== null && change < 0;
 
             return (
-              <li
+              <StaggerItem
                 key={match.id}
-                className={`animate-rise flex gap-4 rounded-card border bg-surface p-4 shadow-card transition-shadow duration-200 hover:shadow-lift ${
+                className={`flex gap-4 rounded-card border bg-surface p-4 shadow-card transition-shadow duration-200 hover:shadow-lift ${
                   dropped ? "border-copper/50" : "border-line"
                 }`}
-                style={{ animationDelay: `${Math.min(index * 60, 360)}ms` }}
               >
                 <div className="size-20 shrink-0 overflow-hidden rounded bg-surface-sunk">
                   {match.image_url ? (
@@ -166,10 +166,10 @@ export default async function WatchPage() {
                     {points.length > 0 ? ` · ${points.length} readings` : ""}
                   </p>
                 </div>
-              </li>
+              </StaggerItem>
             );
           })}
-        </ul>
+        </Stagger>
       )}
 
       <p className="mt-8 font-mono text-xs leading-relaxed text-ink-faint">
