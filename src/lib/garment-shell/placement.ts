@@ -138,20 +138,3 @@ export function zoneFor(
     width: Math.min(width, 1),
   };
 }
-
-/**
- * Physical layering order, outermost last.
- *
- * There are two orders in this codebase and they disagree on purpose.
- * `LAYER_DEFAULTS` in `lib/outfits.ts` is a collage convention — accessories
- * ride on top so a watch isn't lost behind a coat. This one is what's actually
- * true of a dressed body, and it's the one anything drawing a body has to use.
- */
-export const LAYER_ORDER: Record<Category, number> = {
-  socks: 0,
-  shoes: 1,
-  bottom: 2,
-  top: 3,
-  outerwear: 4,
-  accessory: 5,
-};

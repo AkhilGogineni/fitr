@@ -44,7 +44,7 @@ About fifteen minutes, all on free tiers, none of it needing a credit card:
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | What's next — visual search, learned styling, opening it up. |
 | [`docs/adr/`](docs/adr/) | Decisions, including why outfits never use Gemini. |
 | [`docs/DONE-BAR.md`](docs/DONE-BAR.md) | What must be true before work here counts as done. |
-| [`docs/archive/PLAN.md`](docs/archive/PLAN.md) | The original four-week plan. History — every phase in it shipped. |
+| [`docs/TRIED.md`](docs/TRIED.md) | Everything tried so far, what happened, and what not to repeat. |
 | [`DESIGN.md`](DESIGN.md) · [`PRODUCT.md`](PRODUCT.md) | The visual system and the product definition. |
 | [`CLAUDE.md`](CLAUDE.md) | How coding agents are expected to work in this repo. |
 

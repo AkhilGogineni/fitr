@@ -203,29 +203,6 @@ export async function updateSlotTransform(
   return { ok: true, data: slotId };
 }
 
-export async function updateGap(
-  slotId: string,
-  gapSpec: Partial<GapSpec>,
-): Promise<ActionResult<SlotRow>> {
-  const user = await getUser();
-  if (!user) return { ok: false, error: "Not signed in." };
-
-  const gap = coerceGap(gapSpec);
-  if (!gap) return { ok: false, error: "A gap needs a category." };
-
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("outfit_slots")
-    .update({ gap_spec: gap, layer: gap.category })
-    .eq("id", slotId)
-    .select(SLOT_COLUMNS)
-    .single();
-
-  if (error) return { ok: false, error: error.message };
-  refresh();
-  return { ok: true, data: data as SlotRow };
-}
-
 export async function removeSlot(slotId: string): Promise<ActionResult<string>> {
   const user = await getUser();
   if (!user) return { ok: false, error: "Not signed in." };

@@ -26,15 +26,14 @@ Next.js 16 App Router, React 19, Supabase, Cloudflare R2, Gemini, Vercel.
 - `supabase/migrations/`: SQL applied by hand. Row-level security scopes every query,
   so queries do not filter by `user_id`. `supabase/admin.ts` bypasses it.
 
-Full map and known traps: `docs/ARCHITECTURE.md`. Decisions: `docs/adr/`. Failed
-experiments: `docs/experiments/`.
+Full map and known traps: `docs/ARCHITECTURE.md`. Decisions: `docs/adr/`.
 
 ## Off-limits
 
-- Never commit or add to the code map: `experiments/`, `feasibility/`, `inputs/`,
-  `renders/`, `replan_project/`, `identity-ref/`. They are local only and this repo is public.
+- Experiments, personal photos, model files and reports go in `~/Documents/fitr-lab`, never
+  here. This repo is public.
 - Never commit or print `.env.local`.
-- `.scrap/` holds the retired mannequin. Do not rebuild it.
+- The mannequin is retired. Do not rebuild it.
 
 ## Agent skills
 
@@ -55,6 +54,9 @@ See `docs/agents/domain.md`.
 
 Follow the global workflow in `~/.claude/rules/workflow.md`: pstack for code work, and the
 `idea` skill for a feature, product or unsolved problem. Nothing in this repo overrides it.
+
+`docs/TRIED.md` lists everything already tried and why it stopped. Read it before proposing
+an approach, and add a row after trying one, even if it failed.
 
 `docs/DONE-BAR.md` adds what must be true of FITR's results, such as preserved garment
 colors. Read it before planning or reviewing.

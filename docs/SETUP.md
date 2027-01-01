@@ -136,7 +136,7 @@ price cron all need one too.
 
 ## 6. The share sheet and the extension
 
-Both are set up from [the section below](docs/CAPTURE.md), and both need a
+Both are set up from [the section below](#capturing-things--the-share-sheet-and-the-extension), and both need a
 capture token from **Settings → Capture token**. Ten minutes for the iOS
 Shortcut, three for the extension.
 
@@ -404,7 +404,7 @@ error, because the Push API simply isn't there. Settings says so when it detects
 an iPhone, which is the only reason that particular message exists.
 
 If Price alerts says *"Not set up on the server"*, the VAPID keys are missing
-from the deployment — see the push section of [`SETUP.md`](../SETUP.md).
+from the deployment — see [the push section](#8-push-notifications-optional).
 
 ---
 

@@ -93,8 +93,7 @@ function round(value: number, places = 3) {
 /**
  * The measurement itself.
  *
- * `alpha` is one byte per pixel in row-major order — not RGBA. Use
- * `ratiosFromImageData` if what you have is a canvas readback.
+ * `alpha` is one byte per pixel in row-major order — not RGBA.
  *
  * Returns null when there is no garment to measure at all (a fully transparent
  * image, or a cut that failed). Everything else comes back with a confidence
@@ -329,33 +328,6 @@ export function measureSilhouette(
     confidence: round(clamp(confidence, 0, 1)),
     warnings,
   };
-}
-
-/** Reads the alpha channel out of an RGBA canvas readback and measures it. */
-export function ratiosFromImageData(image: ImageData): SilhouetteRatios | null {
-  const { data, width, height } = image;
-  const alpha = new Uint8Array(width * height);
-  for (let i = 0, p = 3; i < alpha.length; i += 1, p += 4) alpha[i] = data[p];
-  return measureSilhouette(alpha, width, height);
-}
-
-/**
- * Measures a transparent PNG.
- *
- * Browser only. Used by the back-view path and the backfill, both of which have
- * a blob rather than the in-flight pixel buffer the cutter holds.
- */
-export async function ratiosFromBlob(blob: Blob): Promise<SilhouetteRatios | null> {
-  const bitmap = await createImageBitmap(blob);
-  try {
-    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
-    const context = canvas.getContext("2d");
-    if (!context) return null;
-    context.drawImage(bitmap, 0, 0);
-    return ratiosFromImageData(context.getImageData(0, 0, bitmap.width, bitmap.height));
-  } finally {
-    bitmap.close();
-  }
 }
 
 /** True when these ratios are worth deriving geometry from. */

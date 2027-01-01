@@ -19,10 +19,6 @@ export const btnOutline =
   "inline-flex items-center justify-center gap-2 rounded-control border border-line bg-surface px-4 py-2 text-sm text-ink " +
   "transition-colors duration-150 hover:border-line-strong disabled:pointer-events-none disabled:opacity-50";
 
-/** Quiet action: text only, for the paths that should never compete. */
-export const btnGhost =
-  "text-sm text-ink-muted underline-offset-4 transition-colors hover:text-ink disabled:opacity-50";
-
 /** Small quiet action, tag-sized. */
 export const btnTag =
   "text-xs text-ink-muted underline-offset-4 transition-colors hover:text-ink disabled:opacity-50";

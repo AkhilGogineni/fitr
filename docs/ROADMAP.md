@@ -1,7 +1,6 @@
 # fitr — roadmap, phases 7–10
 
-> **Status: planning.** `docs/archive/PLAN.md` is the original 4-week build and its
-> rationale; every phase in it is code-complete. This file is what comes next,
+> **Status: planning.** The original 4-week plan is code-complete. This file is what comes next,
 > and it has a second goal the first plan didn't: the work has to be legible to
 > someone reading the GitHub repo and the Vercel link without you in the room.
 >
@@ -178,7 +177,7 @@ harness measured +X% top-1 acceptance over N days of real use."*
 **Make it something a stranger can look at, and a second person can use.**
 
 RLS has been enforced since `0001` and multi-user was designed in from day one —
-`docs/archive/PLAN.md` called it a config change, and this phase is where that claim
+the original plan called it a config change, and this phase is where that claim
 gets tested rather than asserted.
 
 ### Build
@@ -201,8 +200,7 @@ gets tested rather than asserted.
 ### Exit
 Someone who has never seen the app opens the Vercel link, lands in the demo,
 and understands what it is within a minute. A second real account can be created
-and used without touching your data — verified the way `docs/archive/PLAN.md` verified
-Phase 0, by trying to read the other user's rows and failing.
+and used without touching your data — verified by trying to read the other user's rows and failing.
 
 ### What it earns
 *"Multi-tenant from day one on Postgres RLS with per-user quota partitioning and
@@ -230,12 +228,12 @@ Out of scope for this month, written down so they stop taking up room:
    (`intake/tagging.ts`) could move to a local model. Discovery's grounded search
    could not, because live web search has no free local equivalent.
 2. **Commit cadence.** One reviewable commit per phase is already the working
-   agreement in `docs/archive/PLAN.md`. Worth keeping to it here specifically, since the
+   agreement. Worth keeping to it here specifically, since the
    history is part of what gets read.
 
 ## Working agreement — unchanged
 
-Everything in `docs/archive/PLAN.md` still holds: conventional Next.js, no clever
+Conventional Next.js, no clever
 abstractions, each phase opens with its architecture decisions written down
 before the code, non-obvious choices get a comment explaining *why*, and
 `ARCHITECTURE.md` stays current as the map.

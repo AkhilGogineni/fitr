@@ -1,6 +1,5 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
 import type { Variants } from "motion/react";
 
 /**
@@ -17,7 +16,6 @@ import type { Variants } from "motion/react";
 /* ── Easing curves (matching globals.css custom properties) ── */
 
 export const easeOut = [0.23, 1, 0.32, 1] as const;
-export const easeInOut = [0.77, 0, 0.175, 1] as const;
 
 /* ── Durations (ms) ── */
 
@@ -39,37 +37,12 @@ export const DUR = {
 /** Critically damped — no overshoot. Default for UI elements. */
 export const springSnap = { type: "spring" as const, duration: 0.4, bounce: 0 };
 
-/** Under-damped — slight bounce. For momentum / gesture-driven elements. */
-export const springBounce = {
-  type: "spring" as const,
-  duration: 0.5,
-  bounce: 0.15,
-};
-
 /* ── Stagger ── */
 
 /** Per-item stagger delay for list entrances (ms). */
 export const STAGGER = 40;
 
-/** Cap the total stagger so huge lists don't take forever to appear (ms). */
-export const staggerCap = (count: number, delay = STAGGER, cap = 400) =>
-  Math.min(count * delay, cap);
-
 /* ── Variants ── */
-
-/** Individual card/item entrance — rises from below with a blur resolve. */
-export const cardEntrance: Variants = {
-  hidden: {
-    opacity: 0,
-    transform: "translateY(10px) scale(0.97)",
-    filter: "blur(4px)",
-  },
-  visible: {
-    opacity: 1,
-    transform: "translateY(0px) scale(1)",
-    filter: "blur(0px)",
-  },
-};
 
 /** Page-level entrance — quieter than a card, just a breath of continuity. */
 export const pageEntrance: Variants = {
@@ -115,14 +88,3 @@ export const listItem: Variants = {
     transition: { duration: 0.3, ease: easeOut },
   },
 };
-
-/* ── Reduced motion helper ── */
-
-/**
- * Returns the appropriate "off" state when reduced motion is preferred.
- * Use in motion components: `animate={reduce ? "visible" : "hidden"}` etc.
- */
-export function useMotionConfig() {
-  const reduce = useReducedMotion();
-  return { reduce: !!reduce };
-}

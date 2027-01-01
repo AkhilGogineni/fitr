@@ -440,30 +440,3 @@ export async function deleteWant(id: string): Promise<ActionResult<string>> {
   refresh();
   return { ok: true, data: id };
 }
-
-/**
- * Drops a want into an outfit's gap — the move the whole data model was shaped
- * around.
- *
- * A slot holds exactly one of an item, a wish item, or a gap spec, enforced by
- * a check constraint. So filling a gap means clearing `gap_spec` in the same
- * statement that sets `wish_item_id`; setting one without clearing the other
- * fails in Postgres, which is the constraint doing its job.
- */
-export async function fillGapWithWant(
-  slotId: string,
-  wishItemId: string,
-): Promise<ActionResult<string>> {
-  const user = await getUser();
-  if (!user) return { ok: false, error: "Not signed in." };
-
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("outfit_slots")
-    .update({ wish_item_id: wishItemId, gap_spec: null, item_id: null })
-    .eq("id", slotId);
-
-  if (error) return { ok: false, error: error.message };
-  refresh();
-  return { ok: true, data: slotId };
-}
