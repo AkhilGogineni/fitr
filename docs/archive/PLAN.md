@@ -354,10 +354,11 @@ target.
    signed iCloud link needed, because the Shortcut is four steps you build once.
    The recipe, and a table of what each failure message means, is in
    [`docs/SETUP.md`](../SETUP.md).
-4. **Gemini free-tier data use** — still accepted. The tagger sits behind
-   `GarmentTagger`, and the daily pick and discovery each call it from one file,
-   so switching to a paid key or a local model stays a small change. Raised again
-   by the "how do I do this without paying Gemini" question, which is a
-   conversation still to have.
+4. ~~**Gemini free-tier data use**~~ — settled 2027-01-01: FITR stays on the free
+   tier, because the budget is $0. Google may use what is sent, including photos
+   of clothes. Discovery and generated renders are no longer on the free tier, so
+   they need another answer; see [`docs/SETUP.md`](../SETUP.md). A free
+   local model is still possible, since the tagger sits behind `GarmentTagger`
+   and the daily pick and discovery each call Gemini from one file.
 5. **Domain** — Vercel subdomain to start. Now also the value the extension and
    the Shortcut are configured with, so changing it later means updating both.

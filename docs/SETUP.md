@@ -90,12 +90,16 @@ your key, set this variable rather than editing code. Everything else still
 works without a key at all: items save untagged and you fill in the category in
 the review grid.
 
-Free tier gives roughly 1,000 requests/day plus **5,000 Google-Search-grounded
-prompts/month**, which is what makes unbiased product discovery possible at $0.
+The free tier covers tagging and the daily pick. As of 2027-01-01,
+[Google's pricing](https://aistudio.google.com/docs/pricing) does not offer these two on
+the free tier:
+
+- **Product discovery** (Google Search grounding): needs a paid-tier key. The first 5,000
+  searches a month are free, then $14 per 1,000. Model tokens are charged as well.
+- **Generated outfit renders** (`gemini-3.1-flash-image`): about $0.07 per 1K image.
 
 > Google's free tier reserves the right to use submitted data. That covers photos
-> of your clothes. Tagging sits behind a provider-agnostic interface, so switching
-> to a paid key later is a small change.
+> of your clothes. The budget is $0, so the plan is to stay on the free tier.
 
 ## 4. Run it
 

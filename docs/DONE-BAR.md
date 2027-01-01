@@ -51,6 +51,8 @@ wearer in them. Convincing, and only ever a likeness.
   database and no login; `/lab-render` shows the results on the Mac that has it (the
   page is local only, ignored by Git); elsewhere, open the PNG. There is no excuse for
   shipping a change to this path unlooked-at.
+- **Try the cases that break it**: an outfit with no shoes, an item with no cutout, a bad
+  API key, and more than ten garments (the provider's limit).
 
 ## Verification (a build that compiles is not a done phase)
 
