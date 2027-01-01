@@ -1,7 +1,8 @@
 # Standing done-bar for this repo
 
-These are not per-task acceptance criteria. They are permanent rules that bind every plan
-the dry-run interview produces and every phase executed from one. A plan that cannot
+These are not per-task acceptance criteria. They are permanent rules for what must be true
+of every plan and every phase. The global workflow decides the process: who builds, who
+reviews and how much to test. Where the two disagree, the global workflow wins. A plan that cannot
 satisfy them is not approval-ready; a phase that has not demonstrated them is not done.
 
 Set by the human 2026-09-02, in the context of the 3D mannequin work but stated as
@@ -11,12 +12,10 @@ general build rules.
 
 - Run `/graphify` against the existing graph in `graphify-out/` to ground in the current
   mannequin / garment-image / texture pipeline (or whatever subsystem the ask names)
-  **before changing files**. Reading the graph is recon, not a question — see the
-  look-or-ask discipline.
+  **before changing files**. Reading the graph is recon, not a question.
 - Get exact installed versions of the framework surface you are about to touch — Next.js,
   React, React Three Fiber, Three.js, Supabase — from the lockfile, and their API shapes
-  from Context7 (`mcp__plugin_context7_context7`). Never from memory. This is the
-  Evidence-discipline rule made concrete: a version or API shape you did not look up this
+  from Context7 (`mcp__plugin_context7_context7`). Never from memory: a version or API shape you did not look up this
   session is `[assumed]`, never `(verified)`.
 
 ## Rendering correctness (outfit imagery)
@@ -49,8 +48,11 @@ wearer in them. Convincing, and only ever a likeness.
   the provider/model and the identity sheet fingerprint. Anything that changes
   what the picture is *of* must move that hash.
 - **Look at the output.** `npm run render -- --file a.png --file b.png` needs no
-  database and no login; `/lab-render` shows the results. There is no excuse for
+  database and no login; `/lab-render` shows the results on the Mac that has it (the
+  page is local only, ignored by Git); elsewhere, open the PNG. There is no excuse for
   shipping a change to this path unlooked-at.
+- **Try the cases that break it**: an outfit with no shoes, an item with no cutout, a bad
+  API key, and more than ten garments (the provider's limit).
 
 ## Verification (a build that compiles is not a done phase)
 

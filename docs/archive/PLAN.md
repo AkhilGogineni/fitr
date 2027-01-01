@@ -4,7 +4,7 @@
 > deployed; this file is kept for the *rationale* — why each decision was taken
 > and what was rejected — not as a list of work to do. What comes next is
 > [`docs/ROADMAP.md`](../ROADMAP.md) (phases 7–10) and
-> [`docs/RENDER-HANDOFF.md`](../RENDER-HANDOFF.md). Two things in here are now
+> `docs/RENDER-HANDOFF.md` (local only, not in Git). Two things in here are now
 > out of date: "AI try-on rendering" is no longer out of scope (see the
 > handoff), and the hand-built mannequin it implies was retired to `.scrap/`.
 > Read this when you need to know *why*; don't read it to find the next task.
@@ -354,10 +354,11 @@ target.
    signed iCloud link needed, because the Shortcut is four steps you build once.
    The recipe, and a table of what each failure message means, is in
    [`docs/SETUP.md`](../SETUP.md).
-4. **Gemini free-tier data use** — still accepted. The tagger sits behind
-   `GarmentTagger`, and the daily pick and discovery each call it from one file,
-   so switching to a paid key or a local model stays a small change. Raised again
-   by the "how do I do this without paying Gemini" question, which is a
-   conversation still to have.
+4. ~~**Gemini free-tier data use**~~ — settled 2027-01-01: FITR stays on the free
+   tier, because the budget is $0. Google may use what is sent, including photos
+   of clothes. Discovery and generated renders are no longer on the free tier, so
+   they need another answer; see [`docs/SETUP.md`](../SETUP.md). A free
+   local model is still possible, since the tagger sits behind `GarmentTagger`
+   and the daily pick and discovery each call Gemini from one file.
 5. **Domain** — Vercel subdomain to start. Now also the value the extension and
    the Shortcut are configured with, so changing it later means updating both.

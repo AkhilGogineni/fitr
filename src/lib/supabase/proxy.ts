@@ -13,7 +13,8 @@ const PUBLIC_PREFIXES = ["/login", "/auth"];
  * wardrobe rows, no user data. Gating it behind auth meant the only way to look
  * at the renderer was to sign a human in by hand, which put a person in the
  * middle of every visual check and is why a renderer once shipped having never
- * drawn a pixel.
+ * drawn a pixel. The page itself is local only (ignored by Git), so it is absent
+ * from a fresh clone.
  *
  * Guarded on `NODE_ENV` rather than on a flag, because the guard has to be
  * something a production build cannot be talked into. `next build` sets this to
