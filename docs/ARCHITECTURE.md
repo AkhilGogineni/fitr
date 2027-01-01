@@ -332,7 +332,7 @@ cron inherits it.
   rotate, restack and gap slots; duplicate and delete; read-only on a phone. Exit
   condition is five real outfits, one containing a gap.
 - **Phase 3 — built, awaiting real use.** Daily screen, Open-Meteo forecast,
-  occasion picker, rules engine plus model pick, one-tap wear logging, and a
+  occasion picker, rules engine, one-tap wear logging, and a
   `suggestions` table recording what was offered so acceptance is measurable.
   Exit condition is five consecutive mornings and an acceptance rate over ~40%.
 - **Phase 4 — built, awaiting real use.** `/api/capture` on a bearer token, the

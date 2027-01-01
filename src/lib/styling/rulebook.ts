@@ -402,7 +402,7 @@ export const VIBE_RULES: Record<Exclude<Vibe, "any">, VibeRule> = {
   },
 };
 
-/** The occasion's formality window with the vibe applied. The one definition — scorer, shortlister and prompt all read this. */
+/** The occasion's formality window with the vibe applied. The one definition — scorer and shortlister both read this. */
 export function formalityWindow(
   occasion: Occasion,
   vibe: Vibe,

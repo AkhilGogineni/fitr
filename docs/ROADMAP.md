@@ -163,8 +163,7 @@ nobody else has.
 The eval harness prints learned-vs-hand-tuned over your real history, and the
 learned weights win — or they don't, and you know by how much and why, which is
 also a real answer. Either way the daily screen still falls back to the
-hand-tuned prior on any failure, exactly as it falls back to `shortlist[0]`
-today.
+hand-tuned prior on any failure.
 
 ### What it earns
 The bullet with the most substance in it: *"learned per-user outfit ranking from
