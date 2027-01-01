@@ -204,7 +204,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/today">) {
           />
 
           <p className="label mt-7">
-            {suggestion.pickedBy === "gemini" ? "Chosen from the shortlist" : "Chosen by the rules"}
+            Chosen by the rules
             {suggestion.rank > 1 ? ` · attempt ${suggestion.rank}` : ""}
           </p>
 

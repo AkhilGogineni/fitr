@@ -55,7 +55,7 @@ shown. No affiliate feed, no commission incentive.
 - Images live in Cloudflare R2; plain `<img>` deliberately (Vercel optimiser is
   metered on this tier).
 - A page load never composes an outfit (server pre-computes the day's
-  suggestion; model picks from a shortlist, cannot invent garments).
+  suggestion; the styling rules pick, from owned garments only).
 - Discovery verifies URLs before storing; unwatchable pages are flagged, never
   scraped.
 

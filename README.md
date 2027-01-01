@@ -42,7 +42,7 @@ About fifteen minutes, all on free tiers, none of it needing a credit card:
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | The map of the codebase, and why it's shaped this way. Start here. |
 | [`docs/SETUP.md`](docs/SETUP.md) | Accounts, keys, the iOS Shortcut and the browser extension. |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | What's next — visual search, learned styling, opening it up. |
-| [`docs/adr/`](docs/adr/) | Decisions, including why generated renders replaced the mannequin. |
+| [`docs/adr/`](docs/adr/) | Decisions, including why outfits never use Gemini. |
 | [`docs/DONE-BAR.md`](docs/DONE-BAR.md) | What must be true before work here counts as done. |
 | [`docs/archive/PLAN.md`](docs/archive/PLAN.md) | The original four-week plan. History — every phase in it shipped. |
 | [`DESIGN.md`](DESIGN.md) · [`PRODUCT.md`](PRODUCT.md) | The visual system and the product definition. |
@@ -52,7 +52,7 @@ About fifteen minutes, all on free tiers, none of it needing a credit card:
 
 Next.js 16 (App Router) · React 19 · Supabase (Postgres + RLS, one policy per
 table, so queries never filter by `user_id` themselves) · Cloudflare R2 for
-images · Gemini for tagging · Vercel. Background removal and garment measurement
+images · Gemini for tagging and discovery · Vercel. Background removal and garment measurement
 run **in the browser** via WebGPU with a WASM fallback, so cutouts never leave
 the device to be made.
 

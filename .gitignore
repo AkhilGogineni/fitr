@@ -60,15 +60,14 @@ identity-ref/
 # Original photos and garment inputs
 /inputs/
 
-# Retired mannequin renderer — kept until the generated renderer replaces it
+# Retired mannequin renderer. Do not rebuild it.
 .scrap/
 
 # Local render output
 renders/
 
-# Raw camera-roll photos of the owner. `identity-ref/` holds the curated set the
-# sheet builder reads; this is the unsorted pile it was picked from. Neither is
-# ever committed.
+# Raw camera-roll photos of the owner. `identity-ref/` holds the curated
+# set; this is the unsorted pile it was picked from. Neither is ever committed.
 refrence pictures/
 
 # Playwright CLI console/page dumps. Regenerated on every run, ~6MB of logs.

@@ -17,8 +17,7 @@ import {
 import { PROFILE_COLUMNS, hasLocation, type ProfileRow } from "@/lib/profile";
 import { publicUrlFor } from "@/lib/r2";
 import { composeCandidates, scoreSavedOutfits, shortlist } from "@/lib/styling/compose";
-import { pickOutfit } from "@/lib/styling/pick";
-import { seasonFor, type ScoreContext } from "@/lib/styling/score";
+import { seasonFor, type ScoreContext, type ScoredOutfit } from "@/lib/styling/score";
 import { createClient, getUser } from "@/lib/supabase/server";
 import { WeatherUnavailable, getForecast, type Forecast } from "@/lib/weather";
 
@@ -31,10 +30,9 @@ import { WeatherUnavailable, getForecast, type Forecast } from "@/lib/weather";
  *
  * The important behaviour here is that **a page load does not compose.** The
  * first visit of the day writes a `suggestions` row; every refresh after that
- * reads it back. Three reasons, in ascending order of importance: it costs a
- * grounded model call each time, it makes the morning's suggestion flicker
- * between refreshes, and — the real one — the acceptance metric is meaningless
- * if the thing being accepted changes every time the page is looked at.
+ * reads it back. Two reasons: it makes the morning's suggestion flicker between
+ * refreshes, and — the real one — the acceptance metric is meaningless if the
+ * thing being accepted changes every time the page is looked at.
  *
  * Composing happens on exactly two events: the first visit for an occasion
  * today, and an explicit "something else".
@@ -49,7 +47,6 @@ export type DailySuggestion = {
   items: WardrobeItem[];
   outfitId: string | null;
   reason: string;
-  pickedBy: string;
   praise: string[];
   gripes: string[];
   /** Ready to hand straight to `OutfitPreview`. */
@@ -150,7 +147,6 @@ type SuggestionRow = {
   outfit_id: string | null;
   item_ids: string[];
   reason: string | null;
-  picked_by: string | null;
   outcome: string;
   weather: Record<string, unknown> | null;
 };
@@ -189,7 +185,7 @@ export async function buildDailyView(
     supabase
       .from("suggestions")
       .select(
-        "id, for_date, occasion, rank, outfit_id, item_ids, reason, picked_by, outcome, weather",
+        "id, for_date, occasion, rank, outfit_id, item_ids, reason, outcome, weather",
       )
       .eq("for_date", today)
       .eq("occasion", occasion)
@@ -328,7 +324,8 @@ export async function buildDailyView(
   );
   const pool = fresh.length > 0 ? fresh : candidates;
 
-  const picked = await pickOutfit(pool, { occasion, forecast, vibe });
+  const best = pool[0];
+  const reason = reasonFor(best, forecast);
   const rank = (existing[0]?.rank ?? 0) + 1;
 
   // Mark what's being replaced as overridden before writing the new row, so a
@@ -357,20 +354,20 @@ export async function buildDailyView(
         for_date: today,
         occasion,
         rank,
-        outfit_id: picked.outfit.outfitId,
-        item_ids: picked.outfit.items.map((item) => item.id),
-        reason: picked.reason,
-        picked_by: picked.pickedBy,
+        outfit_id: best.outfitId,
+        item_ids: best.items.map((item) => item.id),
+        reason,
+        picked_by: "rules",
         weather: forecast ? { ...forecast, vibe } : { vibe },
       })
       .select("id")
       .single(),
-    picked.outfit.outfitId
-      ? slotsForOutfit(picked.outfit.outfitId, itemsById)
+    best.outfitId
+      ? slotsForOutfit(best.outfitId, itemsById)
       : Promise.resolve(null),
   ]);
 
-  const slots = savedSlots ?? slotsForItems(picked.outfit.items);
+  const slots = savedSlots ?? slotsForItems(best.items);
 
   return {
     ...baseOf(forecast, weatherNote),
@@ -380,16 +377,23 @@ export async function buildDailyView(
       // an id are what degrade.
       suggestionId: inserted?.id ?? "",
       occasion,
-      items: picked.outfit.items,
-      outfitId: picked.outfit.outfitId,
-      reason: picked.reason,
-      pickedBy: picked.pickedBy,
-      praise: picked.outfit.praise,
-      gripes: picked.outfit.gripes,
+      items: best.items,
+      outfitId: best.outfitId,
+      reason,
+      praise: best.praise,
+      gripes: best.gripes,
       slots,
       rank,
     },
   };
+}
+
+/** The sentence on the screen, built only from rules that actually fired. */
+function reasonFor(outfit: ScoredOutfit, forecast: Forecast | null): string {
+  const parts = outfit.praise.slice(0, 2);
+  if (forecast) parts.push(`It's ${forecast.summary} today.`);
+  if (parts.length === 0) return "The best fit for today from what's clean and in season.";
+  return parts.join(" ");
 }
 
 /**
@@ -444,7 +448,6 @@ async function hydrate(
     items,
     outfitId: row.outfit_id,
     reason: row.reason ?? "",
-    pickedBy: row.picked_by ?? "rules",
     // The stored row keeps the sentence, not the rule-by-rule breakdown —
     // those are cheap to recompute and not worth a column.
     praise: [],

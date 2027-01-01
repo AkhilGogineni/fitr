@@ -4,9 +4,9 @@
 > deployed; this file is kept for the *rationale* — why each decision was taken
 > and what was rejected — not as a list of work to do. What comes next is
 > [`docs/ROADMAP.md`](../ROADMAP.md) (phases 7–10) and
-> `docs/RENDER-HANDOFF.md` (local only, not in Git). Two things in here are now
-> out of date: "AI try-on rendering" is no longer out of scope (see the
-> handoff), and the hand-built mannequin it implies was retired to `.scrap/`.
+> `docs/RENDER-HANDOFF.md` (local only, not in Git). Some things in here are
+> out of date: the mannequin is retired to `.scrap/`, and Gemini no longer picks
+> or draws outfits ([ADR 0002](../adr/0002-no-gemini-for-outfits.md)).
 > Read this when you need to know *why*; don't read it to find the next task.
 
 > **Status: every phase is built.** 0 through 6, code-complete. What remains is
@@ -356,9 +356,9 @@ target.
    [`docs/SETUP.md`](../SETUP.md).
 4. ~~**Gemini free-tier data use**~~ — settled 2027-01-01: FITR stays on the free
    tier, because the budget is $0. Google may use what is sent, including photos
-   of clothes. Discovery and generated renders are no longer on the free tier, so
-   they need another answer; see [`docs/SETUP.md`](../SETUP.md). A free
+   of clothes. Discovery is no longer on the free tier, so it needs another
+   answer; see [`docs/SETUP.md`](../SETUP.md). A free
    local model is still possible, since the tagger sits behind `GarmentTagger`
-   and the daily pick and discovery each call Gemini from one file.
+   and discovery calls Gemini from one file. Outfits no longer use Gemini at all.
 5. **Domain** — Vercel subdomain to start. Now also the value the extension and
    the Shortcut are configured with, so changing it later means updating both.

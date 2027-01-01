@@ -4,13 +4,10 @@ import type { Occasion, Vibe } from "@/lib/outfits";
 /**
  * The rulebook: what this app believes about putting clothes together.
  *
- * This file is data, not logic. `score.ts` evaluates it and `pick.ts` hands a
- * prose rendering of it to a language model, so the number that penalises an
- * outfit and the sentence explaining the penalty come from the same source and
- * cannot drift apart.
+ * This file is data, not logic. `score.ts` evaluates it.
  *
  * It was assembled from a survey of styling sources rather than invented — the
- * research notes behind it are cited per rule. Three things about that are
+ * research notes behind it are cited per rule. Two things about that are
  * worth knowing before changing anything here:
  *
  * 1. **Weight tracks confidence, deliberately.** Where the sources agreed
@@ -27,12 +24,6 @@ import type { Occasion, Vibe } from "@/lib/outfits";
  *    lightness apart. They are a starting point to tune against real outfits
  *    and real feedback, and the wear log is what will eventually let that
  *    happen.
- *
- * 3. **Trend claims rot; structure doesn't.** The temperature bands, the volume
- *    rule and the formality tolerances will still be true in five years. The
- *    entries under `TREND_NOTES` are dated 2026 and carry an explicit review
- *    date, because a trend baked into code with no expiry becomes a bug that
- *    nobody recognises as one.
  */
 
 // ---------------------------------------------------------------------------
@@ -411,7 +402,7 @@ export const VIBE_RULES: Record<Exclude<Vibe, "any">, VibeRule> = {
   },
 };
 
-/** The occasion's formality window with the vibe applied. The one definition — scorer, shortlister and prompt all read this. */
+/** The occasion's formality window with the vibe applied. The one definition — scorer and shortlister both read this. */
 export function formalityWindow(
   occasion: Occasion,
   vibe: Vibe,
@@ -503,105 +494,3 @@ export const NO_SOCK_SHOES = ["sandal", "slide", "flip-flop", "flip flop", "espa
 
 /** Always. An outfit without these three isn't an outfit. */
 export const REQUIRED_CATEGORIES: Category[] = ["top", "bottom", "shoes"];
-
-// ---------------------------------------------------------------------------
-// Trend material — dated, and due for review
-// ---------------------------------------------------------------------------
-
-/**
- * Observations that were current when this was written and will not stay that
- * way. They are deliberately quarantined here, weighted low, and stamped —
- * a trend hard-coded with no expiry is a bug nobody recognises as one.
- */
-export const TREND_NOTES = {
-  asOf: "2026-08",
-  reviewAfter: "2027-08",
-  notes: [
-    "Tailoring is worn soft and unstructured, often over a knit polo or crewneck rather than a dress shirt.",
-    "Trousers taper from the knee down; the fully-wide leg of the early 2020s now reads as of its moment.",
-    "Crew socks have displaced no-shows as the deliberate choice outside athletic and beach contexts.",
-    "Sage, navy, camel and stone are the neutrals of the moment — a preference, not a rule.",
-  ],
-} as const;
-
-// ---------------------------------------------------------------------------
-// The prose rendering, for the model
-// ---------------------------------------------------------------------------
-
-/**
- * The same rulebook, written out for a language model.
- *
- * Generated from the constants above wherever it can be, so that changing a
- * threshold changes both the score and the explanation. The parts that are
- * genuinely prose are written once, here, and say plainly which rules are firm
- * and which are contested — a model told "never mix black and brown" will
- * obey a rule the sources don't actually agree on.
- */
-export function stylingBrief(): string {
-  const bands = TEMPERATURE_BANDS.slice()
-    .reverse()
-    .map((band) => `  ${band.min}°C and up — ${band.label}: outerwear ${band.outerwear}. ${band.wants}.`)
-    .join("\n");
-
-  const occasions = (Object.entries(OCCASION_RULES) as [Occasion, OccasionRule][])
-    .map(
-      ([occasion, rule]) =>
-        `  ${occasion}: formality ${rule.formalityMin}–${rule.formalityMax}. ${rule.note}`,
-    )
-    .join("\n");
-
-  return `You are choosing what someone wears today, from clothes they already own.
-
-WHAT MAKES AN OUTFIT
-An outfit is a top, a bottom and shoes at minimum. Outerwear is required by the
-weather, not by taste. Socks are assumed unless the shoe is a sandal or similar
-and it is warm. An accessory is doing real work only when it bridges a formality
-gap or supplies actual warmth; otherwise it is decoration and should not be
-counted toward the outfit being complete.
-
-TEMPERATURE (apparent temperature — wind and humidity are already in it)
-${bands}
-Rain forces a layer at any temperature, and rules out suede and open shoes.
-
-OCCASION
-${occasions}
-
-FORMALITY
-Keep the top, bottom and shoes within about two points of each other. The
-tolerance is asymmetric: dressing a formal piece down is forgiven more readily
-than dressing a casual piece up. A blazer over a tee works; a hoodie under a
-dinner jacket does not, at the same arithmetic gap.
-Some subcategories carry a register the number can't see — athletic, utility,
-beach, lounge. A gym short and an oxford shirt are one point apart and still
-wrong. Register mismatches matter more than numeric gaps.
-
-COLOUR
-Neutrals — black, white, grey, charcoal, navy, brown, tan, camel, khaki, stone,
-cream, ecru — pair with anything and don't count toward the colour budget.
-One non-neutral colour reads clean. Two is fine when one clearly dominates.
-Three or more starts to read busy unless the third is a small accent.
-An outfit wants at least one neutral anchor, and the bottom is the best place
-for it.
-Colours close together on the wheel work. Opposites work when one is clearly an
-accent rather than an equal partner. The awkward zone is the middle distance —
-navy with olive, mustard with burgundy — which reads flat rather than composed.
-Same-family top and bottom need a visible difference in lightness, or texture
-doing that job instead, or the outfit reads accidental rather than tonal.
-
-CONTESTED — treat these as mild preferences, not rules. The sources genuinely
-disagree, so do not refuse an outfit over them:
-  Black with navy, and black with brown. Both are fine given enough contrast in
-  lightness; both look like a mistake when the two pieces are nearly the same
-  darkness.
-  Denim at work.
-  Bare ankles with tailoring.
-
-FIRM — these were unanimous:
-  Belt and shoes share a leather family. Brown with black is wrong.
-  At most two patterns. Two of the same type need different scales; two of
-  different types want similar scales; patterns should share a colour.
-  At most one half of the outfit is voluminous. Loose over loose reads sloppy.
-
-OF THE MOMENT (${TREND_NOTES.asOf}, revisit after ${TREND_NOTES.reviewAfter} — weight these lightly)
-${TREND_NOTES.notes.map((note) => `  ${note}`).join("\n")}`;
-}

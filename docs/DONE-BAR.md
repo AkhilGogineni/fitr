@@ -20,9 +20,9 @@ general build rules.
 
 ## Rendering correctness (outfit imagery)
 
-Updated 2026-09-03. The hand-built mannequin — geometry cut from a body, then a
-2.5D cutout warp — is retired to `.scrap/`. FITR now draws an outfit two ways,
-and the rules differ because the two make opposite promises.
+Updated 2027-01-01. The hand-built mannequin is retired to `.scrap/`, and the generated
+try-on is removed ([ADR 0002](adr/0002-no-gemini-for-outfits.md)). The canvas is the only
+way FITR draws an outfit.
 
 **The canvas** composes the garments' own cutouts. Those are the real pixels of
 the real item, so it can be wrong about arrangement but never about what the
@@ -34,25 +34,7 @@ garment looks like.
 - **Never silently replace a failed image with a flat colour.** A cutout that
   fails to load is a visible, logged failure with a distinguishable state. A
   plausible-looking stand-in is the worst outcome, because it hides the break.
-
-**The generated render** (`lib/render/`) asks an image model to imagine the
-wearer in them. Convincing, and only ever a likeness.
-
-- **Never present a generated image as a photograph of the garment.** Provider
-  and model are stored on `outfit_renders` and surfaced in the UI. An image
-  whose provenance is unknown reads as stale, not as fresh.
-- **A failed render is a failed render.** It never falls back to the canvas
-  composition, because a fallback that looks like a working feature is
-  indistinguishable from a render nobody requested. See `RenderError`.
-- **Renders are cached on `prompt_hash`**, which covers the garments, the prompt,
-  the provider/model and the identity sheet fingerprint. Anything that changes
-  what the picture is *of* must move that hash.
-- **Look at the output.** `npm run render -- --file a.png --file b.png` needs no
-  database and no login; `/lab-render` shows the results on the Mac that has it (the
-  page is local only, ignored by Git); elsewhere, open the PNG. There is no excuse for
-  shipping a change to this path unlooked-at.
-- **Try the cases that break it**: an outfit with no shoes, an item with no cutout, a bad
-  API key, and more than ten garments (the provider's limit).
+- **Try the cases that break it**: an outfit with no shoes and an item with no cutout.
 
 ## Verification (a build that compiles is not a done phase)
 

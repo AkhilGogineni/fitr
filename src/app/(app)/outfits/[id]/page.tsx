@@ -13,12 +13,10 @@ import {
   type SlotView,
 } from "@/lib/outfits";
 import { publicUrlFor } from "@/lib/r2";
-import { getOutfitRenderState } from "@/lib/render/render-outfit";
 import { btnTag } from "@/lib/ui";
 import { createClient } from "@/lib/supabase/server";
 import { OutfitCanvas, type WardrobePick } from "./canvas";
 import { OutfitActions } from "./outfit-actions";
-import { RenderPanel } from "./render-panel";
 
 export const metadata = { title: "Outfit" };
 
@@ -38,7 +36,7 @@ export default async function OutfitPage({ params }: PageProps<"/outfits/[id]">)
   const { id } = await params;
   const supabase = await createClient();
 
-  const [{ data: outfit }, { data: slotRows }, { data: itemRows }, render] = await Promise.all([
+  const [{ data: outfit }, { data: slotRows }, { data: itemRows }] = await Promise.all([
     supabase.from("outfits").select(OUTFIT_COLUMNS).eq("id", id).maybeSingle(),
     supabase.from("outfit_slots").select(SLOT_COLUMNS).eq("outfit_id", id),
     supabase
@@ -46,7 +44,6 @@ export default async function OutfitPage({ params }: PageProps<"/outfits/[id]">)
       .select(ITEM_COLUMNS)
       .is("archived_at", null)
       .order("created_at", { ascending: false }),
-    getOutfitRenderState(id),
   ]);
 
   if (!outfit) notFound();
@@ -91,8 +88,6 @@ export default async function OutfitPage({ params }: PageProps<"/outfits/[id]">)
           </Link>
         </div>
       </header>
-
-      <RenderPanel outfitId={id} render={render} />
 
       <OutfitCanvas
         outfit={outfit as OutfitRow}

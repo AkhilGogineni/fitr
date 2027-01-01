@@ -78,7 +78,6 @@ src/
       rulebook.ts            What this app believes about clothes. Data, not logic
       score.ts               Evaluates the rulebook against one candidate outfit
       compose.ts             Narrows the wardrobe, then builds the shortlist
-      pick.ts                The model picks one and writes the sentence
       daily.ts               Assembles the daily screen (server-only)
     discovery/
       search.ts              Grounded search, then verifies every URL it returns
@@ -279,8 +278,7 @@ only works from a home-screen install, which no amount of code can change.
                  ▼                        everything else adjusts
              shortlist of ~10
                  ▼
-       Gemini picks one and writes the sentence
-       (falls back to shortlist[0] on any failure at all)
+       take the top score; the reason is the rules that fired
                  ▼
        INSERT suggestions  ← every refresh after this reads it back
                  ▼
@@ -289,14 +287,12 @@ only works from a home-screen install, which no amount of code can change.
 
 Two properties this shape buys, both deliberate:
 
-**A page load never composes.** Composing on every render would spend a model
-call each time, make the morning's answer flicker between refreshes, and — the
-real reason — make the acceptance rate meaningless, because the thing being
-accepted would keep changing while you looked at it.
+**A page load never composes.** Composing on every render would make the
+morning's answer flicker between refreshes and — the real reason — make the
+acceptance rate meaningless, because the thing being accepted would keep changing while you looked at it.
 
-**The model cannot invent a garment.** It returns an index into a list the
-engine built. The worst outcome of a bad model day is the second-best wearable
-outfit, never a coat with shorts, never something in the wash.
+**No model is involved.** The rules build, score and explain every suggestion, so
+it costs nothing and works with no Gemini key.
 
 ## The shopping half
 
@@ -336,7 +332,7 @@ cron inherits it.
   rotate, restack and gap slots; duplicate and delete; read-only on a phone. Exit
   condition is five real outfits, one containing a gap.
 - **Phase 3 — built, awaiting real use.** Daily screen, Open-Meteo forecast,
-  occasion picker, rules engine plus model pick, one-tap wear logging, and a
+  occasion picker, rules engine, one-tap wear logging, and a
   `suggestions` table recording what was offered so acceptance is measurable.
   Exit condition is five consecutive mornings and an acceptance rate over ~40%.
 - **Phase 4 — built, awaiting real use.** `/api/capture` on a bearer token, the

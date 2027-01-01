@@ -2,6 +2,9 @@
 
 Date: 2026-09-03. Recorded here 2026-12-31 from `docs/DONE-BAR.md`.
 
+> The generated render was removed by [0002](0002-no-gemini-for-outfits.md). The canvas
+> and the retired mannequin still stand.
+
 ## Decision
 
 The hand-built mannequin (geometry cut from a body, then a 2.5D cutout warp) is
