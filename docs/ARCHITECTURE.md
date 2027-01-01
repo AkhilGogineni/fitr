@@ -1,8 +1,7 @@
 # Architecture
 
 The map of the codebase, and why things are the way they are. Kept current as
-phases land. Full phased plan and rationale live in [`docs/archive/PLAN.md`](archive/PLAN.md);
-this is the working reference.
+phases land. What has already been tried is in [`docs/TRIED.md`](TRIED.md).
 
 ## What this is
 
@@ -29,7 +28,7 @@ buying something fills an outfit that already exists.
 | Background removal | `@huggingface/transformers` in-browser | Free, private, no per-image cost. The hardest-sounding requirement is the cheapest. |
 | Embeddings | CLIP client-side → `pgvector` | Keeps similarity search off any metered API. |
 | Tagging | Gemini 3 Flash | ~1,000 free requests/day, behind a provider-agnostic interface. |
-| Discovery | Gemini + Google Search grounding | 5,000 free grounded prompts/month, and organic results rather than an affiliate feed — no commission incentive to reorder what you see. |
+| Discovery | Gemini + Google Search grounding | Needs a paid-tier key (see `SETUP.md`). Organic results rather than an affiliate feed — no commission incentive to reorder what you see. |
 | Price watch | GitHub Actions cron + JSON-LD | Retailers publish `Product`/`Offer` structured data; reading it needs no headless browser and starts no anti-bot fight. |
 
 ## Layout
@@ -48,7 +47,7 @@ src/
       outfits/               Flat-lay canvas; [id]/ is the editor
         actions.ts           Server Actions: slots, transforms, duplicate, delete
       inbox/                 Shopping inbox — captures, and the wants they become
-        actions.ts           Server Actions: capture, triage, want edits, fill a gap
+        actions.ts           Server Actions: capture, triage, want edits
         want/[id]/           One want: discovery results + the closet check
       watch/                 Watched prices and their history
       settings/              Location, spend ceilings, capture token, push
@@ -90,7 +89,6 @@ src/
       tagging.ts             Provider-agnostic tagger, Gemini behind it
       upload.ts              Browser → R2 via presigned PUT
     supabase/
-      client.ts              Browser client
       server.ts              Server client + getUser()
       admin.ts               Service-role client — RLS bypassed, two callers only
       proxy.ts               Session refresh used by src/proxy.ts

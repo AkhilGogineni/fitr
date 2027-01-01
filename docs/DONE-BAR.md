@@ -20,7 +20,7 @@ general build rules.
 
 ## Rendering correctness (outfit imagery)
 
-Updated 2027-01-01. The hand-built mannequin is retired to `.scrap/`, and the generated
+Updated 2027-01-01. The hand-built mannequin is retired, and the generated
 try-on is removed ([ADR 0002](adr/0002-no-gemini-for-outfits.md)). The canvas is the only
 way FITR draws an outfit.
 

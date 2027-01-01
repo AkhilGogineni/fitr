@@ -17,17 +17,3 @@ export function publicUrlFor(key: string) {
   const base = R2_PUBLIC_BASE.replace(/\/$/, "");
   return `${base}/${key}`;
 }
-
-/**
- * The same object, but through this origin.
- *
- * For `<img>` this would be pure overhead and `publicUrlFor` stays the right
- * answer. It exists for one caller: a WebGL texture. Uploading a cross-origin
- * image into a texture is refused unless the response carried CORS headers,
- * and the refusal arrives *after* the image has decoded — so the failure looks
- * like a garment that simply has no photo on it rather than like an error.
- * Same-origin has no such condition attached. See `api/texture/[...key]`.
- */
-export function textureUrlFor(key: string) {
-  return `/api/texture/${key}`;
-}

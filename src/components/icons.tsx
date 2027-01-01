@@ -192,15 +192,6 @@ export function TrendDownIcon(props: IconProps) {
   );
 }
 
-export function SparkIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z" />
-      <path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
-    </Svg>
-  );
-}
-
 export function HangerIcon(props: IconProps) {
   return (
     <Svg {...props}>
@@ -235,24 +226,6 @@ export function EyeIcon(props: IconProps) {
     <Svg {...props}>
       <path d="M2.5 12S6 5.9 12 5.9 21.5 12 21.5 12 18 18.1 12 18.1 2.5 12 2.5 12z" />
       <circle cx="12" cy="12" r="2.75" />
-    </Svg>
-  );
-}
-
-export function GearIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M12 2.8v3M12 18.2v3M21.2 12h-3M5.8 12h-3M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1M18.5 18.5l-2.1-2.1M7.6 7.6 5.5 5.5" />
-    </Svg>
-  );
-}
-
-export function SignOutIcon(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path d="M14 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H14" />
-      <path d="M10.5 12H21M17.5 8.5 21 12l-3.5 3.5" />
     </Svg>
   );
 }
