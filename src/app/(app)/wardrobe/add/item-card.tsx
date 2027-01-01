@@ -10,6 +10,7 @@ import {
   SpinnerIcon,
   TrashIcon,
   CameraIcon,
+  RulerIcon,
 } from "@/components/icons";
 import {
   CATEGORIES,
@@ -21,7 +22,9 @@ import {
   type GarmentTags,
   type Season,
 } from "@/lib/garments";
+import { isTrusted, type SilhouetteRatios } from "@/lib/garment-shell/silhouette";
 import type { ItemPatch, WardrobeItem } from "@/lib/items";
+import { SilhouetteEditor } from "./silhouette-editor";
 import { btnOutline, pillClass } from "@/lib/ui";
 
 /**
@@ -219,6 +222,7 @@ export function ItemCard({
   onSave,
   onArchive,
   onAddBackView,
+  onSetSilhouette,
 }: {
   item: WardrobeItem;
   imageUrl: string;
@@ -229,7 +233,9 @@ export function ItemCard({
   onSave: (patch: ItemPatch) => void;
   onArchive: () => void;
   onAddBackView?: (file: File) => void;
+  onSetSilhouette?: (ratios: SilhouetteRatios) => void;
 }) {
+  const [measuring, setMeasuring] = useState(false);
   const [draft, setDraft] = useState({
     brand: item.brand ?? "",
     subcategory: item.subcategory ?? "",
@@ -314,6 +320,31 @@ export function ItemCard({
           </span>
         ) : null}
 
+        {/* Only ever shown for a measurement that came back unusable, and only
+            when there's somewhere to send the correction. Everything with
+            usable proportions stays quiet — this is a prompt, not a status. */}
+        {onSetSilhouette && !measuring && !isTrusted(item.silhouette_ratios) ? (
+          <button
+            type="button"
+            onClick={() => setMeasuring(true)}
+            className="absolute inset-x-2 bottom-2 rounded-full border border-line bg-surface/90 px-2 py-1 font-mono text-[0.625rem] uppercase tracking-wide text-ink-muted transition-colors hover:border-copper hover:text-ink"
+          >
+            {item.silhouette_ratios ? "Couldn't measure — mark it" : "Not measured — mark it"}
+          </button>
+        ) : null}
+
+        {measuring && onSetSilhouette ? (
+          <SilhouetteEditor
+            imageUrl={imageUrl}
+            initial={item.silhouette_ratios}
+            onCommit={(ratios) => {
+              onSetSilhouette(ratios);
+              setMeasuring(false);
+            }}
+            onCancel={() => setMeasuring(false)}
+          />
+        ) : null}
+
         <div className="absolute right-2 top-2 flex items-center gap-1.5">
           {saving ? <SpinnerIcon className="size-3.5 text-ink-muted" /> : null}
           {item.source_url ? (
@@ -326,6 +357,16 @@ export function ItemCard({
             >
               <LinkIcon className="size-3.5" label="Product page" />
             </a>
+          ) : null}
+          {onSetSilhouette && !measuring && isTrusted(item.silhouette_ratios) ? (
+            <button
+              type="button"
+              onClick={() => setMeasuring(true)}
+              title="Re-mark the shoulders and hem"
+              className="rounded-full bg-surface/90 p-1.5 text-ink-muted transition-colors hover:text-ink"
+            >
+              <RulerIcon className="size-3.5" label="Re-mark proportions" />
+            </button>
           ) : null}
           {onAddBackView && !item.image_cutout_back_key ? (
             <label

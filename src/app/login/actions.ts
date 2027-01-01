@@ -54,7 +54,7 @@ export async function signUp(
     return { error: error.message };
   }
 
-  // With email confirmation disabled (see SETUP.md) signUp also signs you in.
+  // With email confirmation disabled (see docs/SETUP.md) signUp also signs you in.
   redirect("/today");
 }
 

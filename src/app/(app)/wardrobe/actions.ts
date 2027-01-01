@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 
 import { coerceTags, type GarmentTags } from "@/lib/garments";
+import { coerceRatios, type SilhouetteRatios } from "@/lib/garment-shell/silhouette";
 import {
   ITEM_COLUMNS,
   type ActionResult,
@@ -78,6 +79,10 @@ export async function createItem(
       seasons: tags.seasons,
       image_cutout_key: input.imageCutoutKey,
       image_original_key: input.imageOriginalKey ?? null,
+      // Measured in the browser during the cut. Re-narrowed here for the same
+      // reason tags are: an action is reachable by direct POST, so what arrives
+      // is a claim rather than something this code produced.
+      silhouette_ratios: coerceRatios(input.silhouetteRatios),
       source_url: trimOrNull(input.sourceUrl, 2000),
       purchase_price_cents: priceOrNull(input.purchasePriceCents),
       needs_review: input.needsReview ?? true,
@@ -172,6 +177,37 @@ export async function archiveItem(id: string): Promise<ActionResult<string>> {
 
   refresh();
   return { ok: true, data: id };
+}
+
+/**
+ * Writes measured proportions onto an item that didn't have usable ones.
+ *
+ * Two callers. The backfill re-cuts an existing item's stored cutout and lands
+ * the result here, because everything intaken before 0006 has a null column.
+ * And the review grid's landmark correction lands here too, since a folded
+ * flat-lay is unmeasurable in principle — the hem and the shoulders occupy the
+ * same scanlines — and no amount of tuning recovers that from an alpha channel.
+ *
+ * A corrected measurement is stored at full confidence: a person looked at it,
+ * which is a stronger signal than anything the sweep can produce on its own.
+ */
+export async function setSilhouette(
+  id: string,
+  ratios: SilhouetteRatios | null,
+): Promise<ActionResult<WardrobeItem>> {
+  const user = await getUser();
+  if (!user) return { ok: false, error: "Not signed in." };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("items")
+    .update({ silhouette_ratios: coerceRatios(ratios) })
+    .eq("id", id)
+    .select(ITEM_COLUMNS)
+    .single();
+
+  if (error) return { ok: false, error: error.message };
+  return { ok: true, data: data as WardrobeItem };
 }
 
 /**

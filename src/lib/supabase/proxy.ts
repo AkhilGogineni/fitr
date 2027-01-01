@@ -7,6 +7,23 @@ import { publicEnv } from "@/lib/env";
 const PUBLIC_PREFIXES = ["/login", "/auth"];
 
 /**
+ * Reachable without a session **in development only**.
+ *
+ * `/lab-render` shows the most recent generated outfit render from disk, no
+ * wardrobe rows, no user data. Gating it behind auth meant the only way to look
+ * at the renderer was to sign a human in by hand, which put a person in the
+ * middle of every visual check and is why a renderer once shipped having never
+ * drawn a pixel.
+ *
+ * Guarded on `NODE_ENV` rather than on a flag, because the guard has to be
+ * something a production build cannot be talked into. `next build` sets this to
+ * "production", so the array is empty there and `/lab-render` redirects to /login like
+ * everything else.
+ */
+const DEV_ONLY_PUBLIC_PREFIXES =
+  process.env.NODE_ENV === "development" ? ["/lab-render"] : [];
+
+/**
  * API routes that carry their own credential, and must be left alone.
  *
  * These are not holes in the auth model — they are callers that cannot hold a
@@ -88,7 +105,7 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.json({ error: "Not signed in" }, { status: 401 });
   }
 
-  if (!user && !matches(pathname, PUBLIC_PREFIXES)) {
+  if (!user && !matches(pathname, [...PUBLIC_PREFIXES, ...DEV_ONLY_PUBLIC_PREFIXES])) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     // Preserve where they were headed so login can bounce them back.

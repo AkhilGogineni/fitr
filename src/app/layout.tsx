@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Big_Shoulders, Courier_Prime } from "next/font/google";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${archivo.variable} ${bigShoulders.variable} ${courier.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <SmoothScroll>
         {/*
           THESIS: the wardrobe as a garment worker's bench — pieces are tagged,
           outfits are laid out on indigo canvas, and a gap in an outfit is a
@@ -55,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md.
         */}
         {children}
+        </SmoothScroll>
       </body>
     </html>
   );

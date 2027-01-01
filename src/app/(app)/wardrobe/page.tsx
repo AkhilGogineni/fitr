@@ -24,7 +24,7 @@ export default async function WardrobePage() {
   const { data: items, error } = await supabase
     .from("items")
     .select(
-      "id, category, subcategory, brand, colors, image_cutout_key, image_cutout_back_key, purchase_price_cents, needs_review",
+      "id, category, subcategory, brand, colors, image_cutout_key, image_cutout_back_key, silhouette_ratios, purchase_price_cents, needs_review",
     )
     .is("archived_at", null)
     .order("created_at", { ascending: false });
@@ -39,7 +39,7 @@ export default async function WardrobePage() {
         <p className="mt-3 text-sm text-ink-muted">
           If this is a fresh install, the migrations in{" "}
           <code className="font-mono text-xs">supabase/migrations</code> may not
-          have been applied yet. See SETUP.md.
+          have been applied yet. See docs/SETUP.md.
         </p>
       </div>
     );

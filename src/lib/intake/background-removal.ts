@@ -22,6 +22,10 @@
  */
 
 import type { GarmentTags } from "@/lib/garments";
+import {
+  measureSilhouette,
+  type SilhouetteRatios,
+} from "@/lib/garment-shell/silhouette";
 
 export type CutoutStage =
   | "loading-model"
@@ -48,6 +52,14 @@ export type Cutout = {
   forTagging: Blob;
   width: number;
   height: number;
+  /**
+   * The garment's proportions, read straight off the matte below. Null when
+   * there was nothing measurable in it — a cut that came back empty.
+   *
+   * This is the piece that lets anything downstream place a garment on a body
+   * instead of guessing from its category. See `lib/garment-shell/silhouette`.
+   */
+  ratios: SilhouetteRatios | null;
 };
 
 /** Which backend actually loaded — surfaced in the UI, since WASM is ~10× slower. */
@@ -235,6 +247,11 @@ export async function removeBackground(
   const cut = image.clone().rgba();
   cut.putAlpha(mask);
 
+  // Measure here rather than in a second pass over the encoded PNG: the matte is
+  // already a single-channel alpha buffer sitting in memory at exactly the size
+  // we want it, so this costs an arithmetic sweep and no decode at all.
+  const ratios = measureSilhouette(alphaOf(mask), mask.width, mask.height);
+
   onProgress?.({ stage: "encoding" });
 
   const cutout = await cut.toBlob("image/png");
@@ -261,7 +278,25 @@ export async function removeBackground(
     forTagging,
     width: cut.width,
     height: cut.height,
+    ratios,
   };
+}
+
+/**
+ * The matte as one byte per pixel.
+ *
+ * RMBG returns a single channel, so this is normally the buffer as-is. The
+ * stride handling is there because `channels` is a property of the tensor
+ * rather than a guarantee of this model — and reading a 3-channel buffer as if
+ * it were 1-channel produces measurements that look plausible and are nonsense.
+ */
+function alphaOf(mask: { data: Uint8ClampedArray | Uint8Array; channels: number }) {
+  if (mask.channels === 1) return mask.data;
+
+  const stride = mask.channels;
+  const out = new Uint8Array(mask.data.length / stride);
+  for (let i = 0; i < out.length; i += 1) out[i] = mask.data[i * stride];
+  return out;
 }
 
 /** Sends the tagging rendition to our server, which holds the API key. */

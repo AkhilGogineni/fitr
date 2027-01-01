@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { CheckIcon, RotateIcon, SpinnerIcon } from "@/components/icons";
 import { btnOutline, btnPrimary, btnTag } from "@/lib/ui";
+import { DUR } from "@/lib/motion";
 import { somethingElse, undoWear, wearIt } from "./actions";
 
 /**
@@ -35,6 +37,7 @@ export function DailyActions({
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [worn, setWorn] = useState(alreadyWorn);
+  const reduce = useReducedMotion();
 
   // A suggestion whose row failed to insert can still be looked at, but not
   // confirmed — there's nothing to attach the wear to. Saying so is better than
@@ -58,9 +61,11 @@ export function DailyActions({
     <div className="mt-6">
       <div className="flex gap-2.5">
         {worn ? (
-          <button
+          <motion.button
             type="button"
             disabled={pending || !recordable}
+            whileTap={reduce ? undefined : { scale: 0.97 }}
+            transition={{ duration: DUR.press / 1000 }}
             onClick={() => {
               setWorn(false); // optimistic undo
               run(async () => {
@@ -73,11 +78,13 @@ export function DailyActions({
           >
             <CheckIcon className="size-4 text-copper" />
             Worn today — undo?
-          </button>
+          </motion.button>
         ) : (
-          <button
+          <motion.button
             type="button"
             disabled={pending || !recordable}
+            whileTap={reduce ? undefined : { scale: 0.97 }}
+            transition={{ duration: DUR.press / 1000 }}
             onClick={() => {
               setWorn(true); // optimistic wear
               run(async () => {
@@ -90,18 +97,20 @@ export function DailyActions({
           >
             {pending ? <SpinnerIcon className="size-4" /> : <CheckIcon className="size-4" />}
             Wore it
-          </button>
+          </motion.button>
         )}
 
-        <button
+        <motion.button
           type="button"
           disabled={pending}
+          whileTap={reduce ? undefined : { scale: 0.97 }}
+          transition={{ duration: DUR.press / 1000 }}
           onClick={() => run(() => somethingElse(occasion, vibe))}
           className={`${btnOutline} px-4 py-3`}
         >
           <RotateIcon className="size-4" />
           Something else
-        </button>
+        </motion.button>
       </div>
 
       {error ? <p className="mt-2 font-mono text-xs text-danger">{error}</p> : null}

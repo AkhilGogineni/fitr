@@ -47,3 +47,66 @@ graphify-out/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Build-time only: the PyTorch toolchain that bakes public/models/body-*.glb.
+# Never shipped, never imported by the app. See scripts/bake-body.py.
+.venv-body/
+# scripts/bake-body.py imports its own siblings when probed from a REPL.
+__pycache__/
+
+# Personal identity reference photos — never commit
+identity-ref/
+
+# Original photos and garment inputs
+/inputs/
+
+# Retired mannequin renderer — kept until the generated renderer replaces it
+.scrap/
+
+# Local render output
+renders/
+
+# Raw camera-roll photos of the owner. `identity-ref/` holds the curated set the
+# sheet builder reads; this is the unsorted pile it was picked from. Neither is
+# ever committed.
+refrence pictures/
+
+# Playwright CLI console/page dumps. Regenerated on every run, ~6MB of logs.
+.playwright-cli/
+
+# Design-tool scratch: screenshots, decision payloads, question logs.
+.impeccable/
+
+# Machine-local permission grants. The skills beside it ARE project instructions
+# and stay tracked.
+.claude/settings.local.json
+
+# Local tools, environments and model files
+.claude/worktrees/
+.claude/settings.local.json
+.venv/
+__pycache__/
+feasibility/lanes/*/tools/
+*.dmg
+*.app/
+*.ses
+.Rhistory
+.DS_Store
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Downloaded projects and private notes
+feasibility/lanes/
+replan_project/
+
+# Experiments, kept on this Mac only
+/experiments/
+/feasibility/
+/graphify-out/
+/renders/
+/src/app/lab-render/
+/docs/RENDER-HANDOFF.md
+/FITR_MASTER_PROMPT.md

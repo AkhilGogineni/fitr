@@ -1,5 +1,14 @@
 # fitr — wardrobe + shopping, phased build plan
 
+> **Historical, as of 2026-09-11.** Every phase below is code-complete and
+> deployed; this file is kept for the *rationale* — why each decision was taken
+> and what was rejected — not as a list of work to do. What comes next is
+> [`docs/ROADMAP.md`](../ROADMAP.md) (phases 7–10) and
+> [`docs/RENDER-HANDOFF.md`](../RENDER-HANDOFF.md). Two things in here are now
+> out of date: "AI try-on rendering" is no longer out of scope (see the
+> handoff), and the hand-built mannequin it implies was retired to `.scrap/`.
+> Read this when you need to know *why*; don't read it to find the next task.
+
 > **Status: every phase is built.** 0 through 6, code-complete. What remains is
 > entirely the part only a wardrobe and a week of mornings can settle — ~30 real
 > garments through intake, the timed pasting-versus-photographing comparison,
@@ -344,7 +353,7 @@ target.
 3. ~~**iOS Shortcut distribution**~~ — settled, and simpler than expected: no
    signed iCloud link needed, because the Shortcut is four steps you build once.
    The recipe, and a table of what each failure message means, is in
-   [`docs/CAPTURE.md`](CAPTURE.md).
+   [`docs/SETUP.md`](../SETUP.md).
 4. **Gemini free-tier data use** — still accepted. The tagger sits behind
    `GarmentTagger`, and the daily pick and discovery each call it from one file,
    so switching to a paid key or a local model stays a small change. Raised again

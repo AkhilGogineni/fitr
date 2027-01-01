@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
 
 import { signOut } from "@/app/login/actions";
 import {
@@ -40,6 +41,7 @@ function isActive(pathname: string, href: string) {
 
 export function SideRail() {
   const pathname = usePathname();
+  const reduce = useReducedMotion();
 
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-56 flex-col bg-[#25324c] lg:flex dark:bg-[#10141f]">
@@ -72,12 +74,18 @@ export function SideRail() {
                   }`}
                 >
                   {/* The stitch tick: three copper stitches marking the live section. */}
-                  <span
-                    aria-hidden
-                    className={`absolute left-0 h-4 w-[3px] rounded-full bg-[#dd8b57] transition-opacity ${
-                      active ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
+                  {active && (
+                    <motion.span
+                      layoutId="nav-indicator"
+                      aria-hidden
+                      className="absolute left-0 h-4 w-[3px] rounded-full bg-[#dd8b57]"
+                      transition={
+                        reduce
+                          ? { duration: 0 }
+                          : { type: "spring", duration: 0.4, bounce: 0.15 }
+                      }
+                    />
+                  )}
                   <Icon className="size-4 shrink-0 opacity-80" />
                   {entry.label}
                 </Link>
@@ -123,6 +131,7 @@ function SideFootLinks({ pathname }: { pathname: string }) {
 
 export function MobileBar() {
   const pathname = usePathname();
+  const reduce = useReducedMotion();
 
   return (
     <nav
@@ -140,18 +149,24 @@ export function MobileBar() {
                 aria-current={active ? "page" : undefined}
                 className="flex flex-col items-center gap-1 py-2.5"
               >
-                <Icon
-                  className={`size-5 transition-colors ${
-                    active ? "text-[#dd8b57]" : "text-[#8f97ad]"
-                  }`}
-                />
-                <span
-                  className={`font-mono text-[0.5625rem] uppercase tracking-widest transition-colors ${
-                    active ? "text-[#f2ecda]" : "text-[#8f97ad]"
-                  }`}
+                <motion.span
+                  whileTap={reduce ? undefined : { scale: 0.85 }}
+                  transition={{ duration: 0.1 }}
+                  className="flex flex-col items-center gap-1"
                 >
-                  {entry.label}
-                </span>
+                  <Icon
+                    className={`size-5 transition-colors ${
+                      active ? "text-[#dd8b57]" : "text-[#8f97ad]"
+                    }`}
+                  />
+                  <span
+                    className={`font-mono text-[0.5625rem] uppercase tracking-widest transition-colors ${
+                      active ? "text-[#f2ecda]" : "text-[#8f97ad]"
+                    }`}
+                  >
+                    {entry.label}
+                  </span>
+                </motion.span>
               </Link>
             </li>
           );

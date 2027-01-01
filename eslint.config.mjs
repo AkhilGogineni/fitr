@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Build-time Python toolchain for public/models/body.glb. PyTorch vendors
+    // its own JavaScript (a bundled preact, among other things), which lint has
+    // no business reading and which fails rules it was never written against.
+    ".venv-body/**",
+    "graphify-out/**",
   ]),
 ]);
 

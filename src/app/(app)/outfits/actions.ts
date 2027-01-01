@@ -181,6 +181,7 @@ export async function addSlot(input: NewSlot): Promise<ActionResult<SlotRow>> {
     .single();
 
   if (error) return { ok: false, error: error.message };
+  refresh();
   return { ok: true, data: data as SlotRow };
 }
 
@@ -221,6 +222,7 @@ export async function updateGap(
     .single();
 
   if (error) return { ok: false, error: error.message };
+  refresh();
   return { ok: true, data: data as SlotRow };
 }
 
@@ -232,6 +234,7 @@ export async function removeSlot(slotId: string): Promise<ActionResult<string>> 
   const { error } = await supabase.from("outfit_slots").delete().eq("id", slotId);
 
   if (error) return { ok: false, error: error.message };
+  refresh();
   return { ok: true, data: slotId };
 }
 

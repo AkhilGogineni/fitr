@@ -9,7 +9,7 @@ import type { UploadKind } from "@/lib/r2";
  *
  * Requires a CORS rule on the bucket allowing PUT from the app's origin — the
  * failure mode without it is an opaque "TypeError: Failed to fetch", so it is
- * called out in SETUP.md.
+ * called out in docs/SETUP.md.
  */
 export async function uploadToR2(
   blob: Blob,
@@ -40,8 +40,14 @@ export async function uploadToR2(
     headers: { "content-type": contentType },
     body: blob,
   }).catch(() => {
+    // Naming the origin matters more than it looks. The rule in docs/SETUP.md lists
+    // localhost:3000, and Next silently moves to 3001 when that port is taken —
+    // at which point the bucket is configured correctly, the request is still
+    // blocked, and nothing on screen says why.
+    const origin = typeof window === "undefined" ? "this origin" : window.location.origin;
     throw new Error(
-      "Upload was blocked by the browser. Check the bucket's CORS rules allow PUT from this origin.",
+      `Upload was blocked by the browser. The bucket's CORS policy has to allow ` +
+        `PUT from ${origin} — add it to AllowedOrigins (docs/SETUP.md, R2 step 5).`,
     );
   });
 
