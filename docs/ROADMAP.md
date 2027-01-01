@@ -191,10 +191,9 @@ gets tested rather than asserted.
   script and a guard that rejects writes, not just a UI that hides buttons.
   Assume it will be found and poked at.
 - **Quota partitioning.** Every Gemini call site (`intake/tagging.ts`,
-  `styling/pick.ts`, `discovery/search.ts`) is currently spending one shared
-  free tier. Per-user daily caps, and degrade to rules-only rather than erroring
-  when the cap is hit — Phase 3 already proved the screen works without the
-  model, so this is wiring an existing fallback to a new trigger.
+  `discovery/search.ts`) is currently spending one shared
+  free tier. Per-user daily caps, and a clear message rather than an error when
+  the cap is hit. Outfits need no cap: they run on rules alone.
 - **README rewrite.** The problem in your own words, the demo link, an
   architecture diagram, a 60-second recording of the daily screen and the
   capture flow, and the two numbers from phases 8 and 9. This is the artefact
@@ -208,7 +207,7 @@ Phase 0, by trying to read the other user's rows and failing.
 
 ### What it earns
 *"Multi-tenant from day one on Postgres RLS with per-user quota partitioning and
-graceful degradation to a rules-only path when the model budget is exhausted."*
+outfit suggestions that run on rules alone, so they never depend on a model budget."*
 
 ---
 
@@ -227,13 +226,10 @@ Out of scope for this month, written down so they stop taking up room:
 
 ## Two decisions to make during this month
 
-1. **Gemini independence, per call site.** Phases 7 and 8 put a local image
-   model in the browser, which quietly changes the shape of this: tagging
-   (`intake/tagging.ts`) and the daily pick (`styling/pick.ts`) become
-   substitutable with local inference, and discovery's grounded search does not,
-   because live web search has no free local equivalent. Worth deciding
-   deliberately after Phase 8 rather than drifting into it — the honest framing
-   is two of three, not all or nothing.
+1. **Gemini independence, per call site.** Outfits are settled: they no longer use
+   Gemini ([ADR 0002](adr/0002-no-gemini-for-outfits.md)). Tagging
+   (`intake/tagging.ts`) could move to a local model. Discovery's grounded search
+   could not, because live web search has no free local equivalent.
 2. **Commit cadence.** One reviewable commit per phase is already the working
    agreement in `docs/archive/PLAN.md`. Worth keeping to it here specifically, since the
    history is part of what gets read.

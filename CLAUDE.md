@@ -13,8 +13,7 @@ npm run build                            # needs no secrets
 npm run styling                          # prints outfit-rule decisions, no database
 ```
 
-There is no test suite. `npm run render` makes paid image-model calls, so say how many
-before running it.
+There is no test suite.
 
 ## Architecture
 
@@ -23,7 +22,7 @@ Next.js 16 App Router, React 19, Supabase, Cloudflare R2, Gemini, Vercel.
 - `src/app/(app)/`: signed-in screens, with Server Actions in each `actions.ts`.
 - `src/app/api/`: capture, import, tagging, uploads, push and the daily price cron.
 - `src/lib/`: `intake/` (cutouts), `styling/` (outfit rules), `discovery/` (shopping),
-  `render/` (generated images), `supabase/`.
+  `supabase/`.
 - `supabase/migrations/`: SQL applied by hand. Row-level security scopes every query,
   so queries do not filter by `user_id`. `supabase/admin.ts` bypasses it.
 
@@ -58,10 +57,10 @@ Follow the global workflow in `~/.claude/rules/workflow.md`: pstack for code wor
 `idea` skill for a feature, product or unsolved problem. Nothing in this repo overrides it.
 
 `docs/DONE-BAR.md` adds what must be true of FITR's results, such as preserved garment
-colors and no generated render passed off as a photo. Read it before planning or reviewing.
+colors. Read it before planning or reviewing.
 
-`/lab-render` shows the latest generated render without a login. Its page is local only
-(ignored by Git), so it does not exist in a fresh clone, a worktree or a deployment.
+Outfits never use Gemini (`docs/adr/0002-no-gemini-for-outfits.md`). Only clothes tagging
+and shopping discovery do.
 
 @AGENTS.md
 
