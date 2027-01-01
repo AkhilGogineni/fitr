@@ -29,7 +29,7 @@ import type { Vibe } from "@/lib/outfits";
  * Scoring a candidate outfit against the rulebook.
  *
  * Every rule returns a number and a sentence. The number ranks candidates; the
- * sentence is what the screen shows and what the model is told, so an outfit
+ * sentence is what the screen shows, so an outfit
  * can never be recommended for a reason the engine didn't actually apply.
  *
  * Two structural decisions:

@@ -12,7 +12,7 @@ import {
 import { disqualify, scoreOutfit, type ScoreContext, type ScoredOutfit } from "@/lib/styling/score";
 
 /**
- * Building the shortlist the model chooses from.
+ * Building the shortlist the daily suggestion comes from.
  *
  * Enumerating every top against every bottom against every shoe is fine at
  * thirty garments and 400,000 combinations at three hundred, so this narrows
@@ -21,12 +21,8 @@ import { disqualify, scoreOutfit, type ScoreContext, type ScoredOutfit } from "@
  * worn yesterday — and the expensive rules (colour, proportion, contrast) run
  * only on combinations that survived.
  *
- * The shortlist is deliberately more than one. Rules are good at ruling things
- * out and mediocre at picking a favourite among ten reasonable options, which
- * is precisely the division of labour with the model: the engine decides what
- * is *wearable*, the model decides which of the wearable ones is *good*, and
- * if the model is unavailable the top-scoring candidate is a perfectly
- * defensible answer.
+ * The shortlist is deliberately more than one. The top-scoring candidate is the
+ * suggestion, and the rest are what "something else" works through.
  */
 
 /** How many of each category survive the first pass. */
@@ -245,11 +241,7 @@ export function scoreSavedOutfits(
 }
 
 /**
- * The shortlist handed to the model, best first.
- *
- * Capped at ten. Beyond that the model is choosing between candidates that are
- * already worse than several it rejected, and every extra one is prompt tokens
- * spent on an option that won't win.
+ * The distinct candidates worth offering, best first.
  */
 export function shortlist(
   candidates: ScoredOutfit[],

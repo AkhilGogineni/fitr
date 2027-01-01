@@ -10,15 +10,12 @@
     "styling": "tsx scripts/styling-preview.ts",
     "silhouette": "tsx scripts/silhouette-check.ts",
     "backfill:silhouettes": "node --env-file=.env.local node_modules/.bin/tsx scripts/backfill-silhouettes.ts",
-    "sheets": "tsx scripts/build-sheets.ts",
-    "render": "tsx scripts/render-outfit.ts",
     "discovery:probe": "node --env-file=.env.local --import tsx scripts/discovery-probe.ts",
     "discovery:replay": "node --import tsx scripts/discovery-replay.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1108.0",
     "@aws-sdk/s3-request-presigner": "^3.1108.0",
-    "@google/genai": "^2.21.0",
     "@huggingface/transformers": "^4.2.0",
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.3",
